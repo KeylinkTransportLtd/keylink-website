@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+**/.DS_Store
+
+# local tool settings
+.claude/settings.local.json
+
+# originals compressed into site/assets
+site/assets/originals/

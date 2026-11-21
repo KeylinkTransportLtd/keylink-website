@@ -50,7 +50,6 @@
     gsap.set('.svh__title-line',    { y: 36,  opacity: 0 });
     gsap.set('.svh__sub',           { y: 22,  opacity: 0 });
     gsap.set('.svh__actions',       { y: 22,  opacity: 0 });
-    gsap.set('.svh__scroll-hint',   { opacity: 0 });
 
     // CSS hiding can now be released — GSAP owns every element's state
     document.body.classList.remove('js-loading');
@@ -111,13 +110,7 @@
         y: 0, opacity: 1,
         duration: 0.7,
         ease: 'back.out(1.4)'
-      }, 1.05)
-
-      // 9 — Scroll hint: fade in immediately on load
-      .to('.svh__scroll-hint', {
-        opacity: 1,
-        duration: 0.3
-      }, 0.1);
+      }, 1.05);
   }
 
   // Run entrance animation immediately (no preloader)
@@ -135,216 +128,56 @@
     onScroll();
   }
 
-  // ---- SCROLL VIDEO HERO — video scrubbing ----
-  const heroVideo = document.getElementById('heroVideo');
-  const svhProgressBar = document.getElementById('svhProgressBar');
-  const svhScrollHint = document.getElementById('svhScrollHint');
-  const svhStatusText  = document.getElementById('svhStatusText');
-  const svhTitleSwap   = document.getElementById('svhTitleSwap');
-  const svhLabelText   = svhScrollHint ? svhScrollHint.querySelector('.svh__scroll-label-text') : null;
-  let   svhLabelPhase  = 0; // 0 = "Scroll to explore", 1 = "Keep scrolling"
-
-  // Headline second-line phrases tied to scroll progress
-  const TITLE_STAGES = [
-    { at: 0.0,  text: 'No Surprises.' },
-    { at: 0.33, text: 'No Delays.'    },
-    { at: 0.66, text: 'No Hassle.'    },
-  ];
-  let lastTitleIndex = -1;
-
-  // Status labels that change as truck empties
-  const STATUS_STAGES = [
-    { at: 0.0,  label: 'Loading Up',       dotColor: '#F0A820' },  // gold — doors open, freight in
-    { at: 0.33, label: 'Securing Load',    dotColor: '#22a092' },  // teal — loading
-    { at: 0.66, label: 'Sealed & Checked', dotColor: '#22a092' },  // teal — doors closing
-    { at: 0.9,  label: 'Ready to Roll ✓',  dotColor: '#2DBD6E' },  // green — ready to depart
-  ];
-  let lastStageIndex = -1;
-
-  if (svhSection && heroVideo) {
-    const isMobile = window.innerWidth <= 768;
-
-    if (isMobile) {
-      // Mobile: autoplay loop — scroll-scrubbing video is too heavy on phones
-      // (it janks the whole page scroll / causes hard stops), so loop instead
-      heroVideo.loop = true;
-      heroVideo.muted = true;
-      heroVideo.setAttribute('playsinline', '');
-      heroVideo.play().catch(() => {});
-    } else {
-      // Desktop: scroll-scrub the video
-      heroVideo.muted = true;
-      heroVideo.preload = 'auto';
-      heroVideo.pause();
-
-      let videoReady  = false;
-      let targetTime  = 0;
-      let currentTime = 0;
-      let rafId       = null;
-      let seeking     = false;
-
-      function onReady() {
-        if (videoReady) return;
-        videoReady = true;
-        heroVideo.pause();
-        scrubVideo(); // sync to current scroll on load
-        if (!rafId) rafId = requestAnimationFrame(lerpLoop);
-      }
-
-      heroVideo.addEventListener('loadedmetadata', onReady);
-      heroVideo.addEventListener('canplay', onReady);
-      heroVideo.addEventListener('canplaythrough', onReady);
-
-      // Force load in Chrome
-      heroVideo.load();
-
-      // Lerp loop — runs every frame, eases currentTime toward targetTime
-      function lerpLoop() {
-        rafId = requestAnimationFrame(lerpLoop);
-        if (!videoReady || seeking) return;
-        const diff = targetTime - currentTime;
-        if (Math.abs(diff) < 0.005) return;
-        currentTime += diff * 0.1;
-        seeking = true;
-        heroVideo.currentTime = currentTime;
-        heroVideo.addEventListener('seeked', () => { seeking = false; }, { once: true });
-      }
-
-      // Cache hero geometry — avoids getBoundingClientRect on every scroll tick
-      let _svhTop = 0, _svhScrollable = 1;
-      function cacheSvhGeometry() {
-        _svhTop = svhSection.getBoundingClientRect().top + window.scrollY;
-        _svhScrollable = Math.max(1, svhSection.offsetHeight - window.innerHeight);
-      }
-      cacheSvhGeometry();
-      window.addEventListener('resize', cacheSvhGeometry, { passive: true });
-
-      function scrubVideo() {
-        const progress = Math.max(0, Math.min(1, (window.scrollY - _svhTop) / _svhScrollable));
-
-        if (videoReady && heroVideo.duration) {
-          targetTime = progress * heroVideo.duration;
-        }
-
-        // Progress bar — scaleX is GPU-composited, avoids layout reflow
-        if (svhProgressBar) {
-          svhProgressBar.style.transform = 'scaleX(' + progress + ')';
-        }
-
-        // Scroll hint visibility
-        if (svhScrollHint) {
-          svhScrollHint.classList.toggle('hidden', progress >= 1);
-        }
-
-        // Scroll hint label swap at 50%
-        if (svhLabelText) {
-          const newPhase = progress >= 0.5 ? 1 : 0;
-          if (newPhase !== svhLabelPhase) {
-            svhLabelPhase = newPhase;
-            const nextText = newPhase === 1 ? 'Keep scrolling' : 'Scroll to explore';
-            svhLabelText.classList.remove('roll-in');
-            svhLabelText.classList.add('roll-out');
-            setTimeout(function () {
-              svhLabelText.textContent = nextText;
-              svhLabelText.classList.remove('roll-out');
-              svhLabelText.classList.add('roll-in');
-            }, 300);
-          }
-        }
-
-        // Headline second line — scroll-ticker swap at each threshold
-        if (svhTitleSwap && !svhTitleSwap._animating) {
-          let titleIndex = 0;
-          for (let i = TITLE_STAGES.length - 1; i >= 0; i--) {
-            if (progress >= TITLE_STAGES[i].at) { titleIndex = i; break; }
-          }
-          if (titleIndex !== lastTitleIndex) {
-            lastTitleIndex = titleIndex;
-            svhTitleSwap._animating = true;
-            // Exit: slide upward out
-            svhTitleSwap.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
-            svhTitleSwap.style.transform = 'translateY(-28px)';
-            svhTitleSwap.style.opacity = '0';
-            setTimeout(() => {
-              // Instantly reposition below, swap text
-              svhTitleSwap.style.transition = 'none';
-              svhTitleSwap.textContent = TITLE_STAGES[titleIndex].text;
-              svhTitleSwap.style.transform = 'translateY(28px)';
-              requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                  // Enter: slide up into position
-                  svhTitleSwap.style.transition = 'transform 0.35s ease, opacity 0.35s ease';
-                  svhTitleSwap.style.transform = 'translateY(0)';
-                  svhTitleSwap.style.opacity = '1';
-                  setTimeout(() => { svhTitleSwap._animating = false; }, 350);
-                });
-              });
-            }, 260);
-          }
-        }
-
-        // Live status badge — swap label at each threshold
-        if (svhStatusText) {
-          let stageIndex = 0;
-          for (let i = STATUS_STAGES.length - 1; i >= 0; i--) {
-            if (progress >= STATUS_STAGES[i].at) { stageIndex = i; break; }
-          }
-          if (stageIndex !== lastStageIndex) {
-            lastStageIndex = stageIndex;
-            const stage = STATUS_STAGES[stageIndex];
-            svhStatusText.textContent = stage.label;
-            // Animate the swap
-            svhStatusText.style.opacity = '0';
-            svhStatusText.style.transform = 'translateY(6px)';
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                svhStatusText.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-                svhStatusText.style.opacity = '1';
-                svhStatusText.style.transform = 'translateY(0)';
-              });
-            });
-            // Dot color
-            const dot = svhStatusText.previousElementSibling;
-            if (dot) dot.style.background = stage.dotColor;
-          }
-        }
-      }
-
-      window.addEventListener('scroll', scrubVideo, { passive: true });
-      scrubVideo();
-    }
-  }
-
   // ---- MOBILE MENU ----
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobileMenu');
   const mobileClose = document.getElementById('mobileClose');
   const mobileOverlay = document.getElementById('mobileOverlay');
 
-  function openMenu() {
-    mobileMenu.classList.add('open');
-    if (mobileOverlay) mobileOverlay.classList.add('open');
-    hamburger.classList.add('open');
-    hamburger.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+  function getDrawerFocusables() {
+    if (!mobileMenu) return [];
+    return Array.from(
+      mobileMenu.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
   }
 
-  function closeMenu() {
+  function openMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.add('open');
+    if (mobileOverlay) mobileOverlay.classList.add('open');
+    if (hamburger) {
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+    }
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      const target = mobileClose || getDrawerFocusables()[0];
+      if (target) target.focus({ preventScroll: true });
+    });
+  }
+
+  function closeMenu(restoreFocus) {
+    if (!mobileMenu) return;
     mobileMenu.classList.remove('open');
     if (mobileOverlay) mobileOverlay.classList.remove('open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
+    if (hamburger) {
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
     document.body.style.overflow = '';
+    if (restoreFocus && hamburger && hamburger.getClientRects().length > 0) {
+      hamburger.focus({ preventScroll: true });
+    }
   }
 
   if (hamburger && mobileMenu) {
     hamburger.addEventListener('click', () => {
-      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+      mobileMenu.classList.contains('open') ? closeMenu(true) : openMenu();
     });
   }
 
-  if (mobileClose) mobileClose.addEventListener('click', closeMenu);
-  if (mobileOverlay) mobileOverlay.addEventListener('click', closeMenu);
+  if (mobileClose) mobileClose.addEventListener('click', () => closeMenu(true));
+  if (mobileOverlay) mobileOverlay.addEventListener('click', () => closeMenu(true));
 
   if (mobileMenu) {
     // Mark the current page in the phone menu, same link the desktop nav marks
@@ -353,11 +186,40 @@
       if (a.getAttribute('href') === cur.getAttribute('href')) a.setAttribute('aria-current', 'page');
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { closeMenu(); if (hamburger) hamburger.focus(); }
+      if (!mobileMenu.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getDrawerFocusables();
+        if (!focusables.length) { e.preventDefault(); return; }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || !mobileMenu.contains(active)) {
+            e.preventDefault();
+            last.focus({ preventScroll: true });
+          }
+        } else {
+          if (active === last || !mobileMenu.contains(active)) {
+            e.preventDefault();
+            first.focus({ preventScroll: true });
+          }
+        }
+      }
     });
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', () => closeMenu(false));
     });
+    const desktopMq = window.matchMedia('(min-width: 1260px)');
+    const onDesktopSwitch = e => {
+      if (e.matches && mobileMenu.classList.contains('open')) closeMenu(false);
+    };
+    if (desktopMq.addEventListener) desktopMq.addEventListener('change', onDesktopSwitch);
+    else if (desktopMq.addListener) desktopMq.addListener(onDesktopSwitch);
   }
 
   // ---- OFFICE MOVE BANNER ----
@@ -404,7 +266,7 @@
 
     if (svhSection) {
       function onHeroScroll() {
-        if (window.scrollY >= svhSection.offsetHeight - window.innerHeight) {
+        if (window.scrollY >= Math.max(svhSection.offsetHeight * 0.5, svhSection.offsetHeight - window.innerHeight)) {
           heroDone = true;
           maybeReveal();
           window.removeEventListener('scroll', onHeroScroll);

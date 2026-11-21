@@ -224,3 +224,20 @@ body:has(.sv) .nav { background: rgba(8, 12, 22, 0.96); }
 /* credential numbers link to the FMCSA SAFER record */
 .sv-trust li > a { display: grid; gap: 4px; align-content: space-between; color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: rgba(0,0,0,0.3); }
 .sv-trust li > a:hover { text-decoration-color: currentColor; }
+
+/* ===== Services card icons (owner request 2026-12-01): realistic icons, scroll-in + hover motion ===== */
+.sv-card__img { display: block; width: 112px; height: 112px; margin: -6px 0 10px -8px; object-fit: contain; transition: transform 250ms var(--ease), filter 250ms var(--ease); }
+@media (max-width: 640px) { .sv-card__img { width: 80px; height: 80px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sv-cards:not(.is-in) .sv-card__img { opacity: 0; transform: translateY(12px); }
+  .sv-cards.is-in .sv-card__img { animation: svIconIn 450ms cubic-bezier(0.23, 1, 0.32, 1) backwards; }
+  .sv-cards.is-in .sv-card:nth-child(2) .sv-card__img { animation-delay: 70ms; }
+  .sv-cards.is-in .sv-card:nth-child(3) .sv-card__img { animation-delay: 140ms; }
+  .sv-cards.is-in .sv-card:nth-child(4) .sv-card__img { animation-delay: 210ms; }
+  .sv-cards.is-in .sv-card:nth-child(5) .sv-card__img { animation-delay: 280ms; }
+  .sv-cards.is-in .sv-card:nth-child(6) .sv-card__img { animation-delay: 350ms; }
+  @keyframes svIconIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (hover: hover) and (pointer: fine) {
+    .sv-card:hover .sv-card__img, .sv-card:focus-visible .sv-card__img { transform: translateY(-4px) rotate(2deg); filter: drop-shadow(0 8px 10px rgba(16,24,40,0.18)); }
+  }
+}

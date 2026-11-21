@@ -13,7 +13,7 @@ April 14, 2026 is Keylink's official go-live date for the custom website. Custom
 
 ## Where the custom site lives
 
-The repository configures Netlify to publish the `site/` directory. The homepage is `site/index.html`, shared styles are in `site/css/main.css`, and shared browser behavior is in `site/js/main.js`. The following mappings describe the versioned routing configuration. [Netlify configuration](https://github.com/keylinktransportcanada/keylink-website/blob/9362ba99d155be11c549cdfb8ce73c76a5cec099/netlify.toml) · [Site routing rules](https://github.com/keylinktransportcanada/keylink-website/blob/9362ba99d155be11c549cdfb8ce73c76a5cec099/site/_redirects)
+The repository configures Netlify to publish the `site/` directory. The homepage is `site/index.html`, shared styles are in `site/css/main.css`, and shared browser behavior is in `site/js/main.js`. The following mappings describe the versioned routing configuration. [Netlify configuration](https://github.com/KeylinkTransportLtd/keylink-website/blob/377c1b2c7bb68c265fa10d105dbf9d3681bf977e/netlify.toml) · [Site routing rules](https://github.com/KeylinkTransportLtd/keylink-website/blob/377c1b2c7bb68c265fa10d105dbf9d3681bf977e/site/_redirects)
 
 | Squarespace address | Handling in the custom site |
 | --- | --- |

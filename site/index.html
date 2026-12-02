@@ -1493,6 +1493,80 @@
         </p>
       </div>
 
+      <!-- Dots and lane endpoints share the same Web Mercator projection. -->
+      <figure class="lanes-map" role="img" aria-label="Map of the four lanes out of Abbotsford, BC: California, Alberta, Toronto and Seattle">
+        <svg class="lanes-map__dots" viewBox="0 0 136 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <use href="assets/lanes-map-dots.svg#dots"/>
+        </svg>
+        <svg class="lanes-map__arcs" viewBox="0 0 136 70" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="lanes-map-gradient-california" gradientUnits="userSpaceOnUse" x1="25.34" y1="21.157" x2="33.52" y2="61.59">
+              <stop offset="0" class="lanes-map__stop--origin-fade"/>
+              <stop offset=".14" class="lanes-map__stop--origin"/>
+              <stop offset=".55" class="lanes-map__stop--lane"/>
+              <stop offset=".9" class="lanes-map__stop--lane"/>
+              <stop offset="1" class="lanes-map__stop--lane-fade"/>
+            </linearGradient>
+            <linearGradient id="lanes-map-gradient-alberta" gradientUnits="userSpaceOnUse" x1="25.34" y1="21.157" x2="41.86" y2="14.919">
+              <stop offset="0" class="lanes-map__stop--origin-fade"/>
+              <stop offset=".14" class="lanes-map__stop--origin"/>
+              <stop offset=".55" class="lanes-map__stop--lane"/>
+              <stop offset=".9" class="lanes-map__stop--lane"/>
+              <stop offset="1" class="lanes-map__stop--lane-fade"/>
+            </linearGradient>
+            <linearGradient id="lanes-map-gradient-toronto" gradientUnits="userSpaceOnUse" x1="25.34" y1="21.157" x2="111.24" y2="36.84">
+              <stop offset="0" class="lanes-map__stop--origin-fade"/>
+              <stop offset=".14" class="lanes-map__stop--origin"/>
+              <stop offset=".55" class="lanes-map__stop--lane"/>
+              <stop offset=".9" class="lanes-map__stop--lane"/>
+              <stop offset="1" class="lanes-map__stop--lane-fade"/>
+            </linearGradient>
+            <linearGradient id="lanes-map-gradient-seattle" gradientUnits="userSpaceOnUse" x1="25.34" y1="21.157" x2="25.34" y2="25.494">
+              <stop offset="0" class="lanes-map__stop--origin-fade"/>
+              <stop offset=".14" class="lanes-map__stop--origin"/>
+              <stop offset=".55" class="lanes-map__stop--lane"/>
+              <stop offset=".9" class="lanes-map__stop--lane"/>
+              <stop offset="1" class="lanes-map__stop--lane-fade"/>
+            </linearGradient>
+          </defs>
+          <path class="lanes-map__lane" data-lane="california" d="M25.34 21.16Q37.52 39.74 33.52 61.59" pathLength="1" stroke="url(#lanes-map-gradient-california)"/>
+          <path class="lanes-map__lane" data-lane="alberta" d="M25.34 21.16Q32.35 14.73 41.86 14.92" pathLength="1" stroke="url(#lanes-map-gradient-alberta)"/>
+          <path class="lanes-map__lane" data-lane="toronto" d="M25.34 21.16Q71.43 11.82 111.24 36.84" pathLength="1" stroke="url(#lanes-map-gradient-toronto)"/>
+          <path class="lanes-map__lane" data-lane="seattle" d="M25.34 21.16Q26.74 23.33 25.34 25.49" pathLength="1" stroke="url(#lanes-map-gradient-seattle)"/>
+          <path class="lanes-map__traveler" data-lane="california" d="M0 0h0"/>
+          <path class="lanes-map__traveler" data-lane="alberta" d="M0 0h0"/>
+          <path class="lanes-map__traveler" data-lane="toronto" d="M0 0h0"/>
+          <path class="lanes-map__traveler" data-lane="seattle" d="M0 0h0"/>
+        </svg>
+        <div class="lanes-map__pins" aria-hidden="true">
+          <span class="lanes-map__pin lanes-map__pin--origin" data-lane="origin" style="left:18.63%;top:30.22%">
+            <i class="lanes-map__pin-ring"></i>
+            <i class="lanes-map__pin-dot"></i>
+            <b class="lanes-map__label lanes-map__label--above">Abbotsford<span class="lanes-map__label-extra">, BC</span></b>
+          </span>
+          <span class="lanes-map__pin" data-lane="california" style="left:24.65%;top:87.99%">
+            <i class="lanes-map__pin-ring"></i>
+            <i class="lanes-map__pin-dot"></i>
+            <b class="lanes-map__label lanes-map__label--right">California</b>
+          </span>
+          <span class="lanes-map__pin" data-lane="alberta" style="left:30.78%;top:21.31%">
+            <i class="lanes-map__pin-ring"></i>
+            <i class="lanes-map__pin-dot"></i>
+            <b class="lanes-map__label lanes-map__label--right">Alberta</b>
+          </span>
+          <span class="lanes-map__pin" data-lane="toronto" style="left:81.79%;top:52.63%">
+            <i class="lanes-map__pin-ring"></i>
+            <i class="lanes-map__pin-dot"></i>
+            <b class="lanes-map__label lanes-map__label--below">Toronto</b>
+          </span>
+          <span class="lanes-map__pin" data-lane="seattle" style="left:18.63%;top:36.42%">
+            <i class="lanes-map__pin-ring"></i>
+            <i class="lanes-map__pin-dot"></i>
+            <b class="lanes-map__label lanes-map__label--below">Seattle</b>
+          </span>
+        </div>
+      </figure>
+
       <!-- Cards -->
       <div class="routes-cards" role="list">
 
@@ -1559,6 +1633,7 @@
       </div>
 
     </div>
+    <script src="js/lanes-map.js" defer></script>
   </section>
 
   <!-- ======= TESTIMONIALS ======= -->

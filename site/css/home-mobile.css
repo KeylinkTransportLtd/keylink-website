@@ -274,6 +274,33 @@
   #home-coverage .coverage-m__link { color: var(--kla-teal); min-height: 44px; display: flex; align-items: center; justify-content: center; }
 
   /* ---------- 09 routes ---------- */
+  #routes .lanes-map {
+    --lm-dots: rgba(20, 24, 31, 0.16);
+    --lm-lane: var(--kla-teal);
+    --lm-origin: #e09400;
+    --lm-ring-bg: #fff;
+    --lm-pill-bg: #fff;
+    --lm-pill-line: var(--kla-line);
+    --lm-pill-ink: var(--kla-ink);
+    --lm-dot-w: 0.5px;
+    --lm-lane-w: 0.42px;
+    --lm-traveler-w: 1.5px;
+    width: calc(100% + 2 * var(--kl-gutter));
+    /* Preserve the preview's 20px gap within the live header's 34px margin. */
+    margin: -14px calc(-1 * var(--kl-gutter)) 12px;
+  }
+  #routes .lanes-map__label {
+    font-size: 11px;
+    padding: 5px 8px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 12px rgba(16, 24, 40, 0.08);
+  }
+  #routes .lanes-map__label--above { bottom: 10px; }
+  #routes .lanes-map__label--below { top: 10px; }
+  #routes .lanes-map__label--right { left: 10px; }
+  #routes .lanes-map__label-extra { display: none; }
+  #routes .lanes-map__pin--origin .lanes-map__label--above { transform: translateX(-62%); }
+  #routes .lanes-map__pin-dot, #routes .lanes-map__pin-ring { left: -3.5px; top: -3.5px; width: 7px; height: 7px; }
+
   #routes .routes-header { text-align: left; }
   #routes .routes-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
   #routes .route-card { padding: 0; border-radius: 20px; }

@@ -716,10 +716,9 @@
       </div>
     </div>
     <div class="svh__stage">
-      <video id="heroWorker" muted playsinline preload="auto" aria-hidden="true">
-        <source media="(max-width: 768px)" src="assets/worker-phone.mp4" type="video/mp4">
-        <source src="assets/worker-turn-v2.mp4" type="video/mp4">
-      </video>
+      <video id="heroWorker" muted playsinline preload="auto" aria-hidden="true"></video>
+      <!-- Safari ignores <source media> on video, so pick one clip here: 9:16 on phones, wide on desktop -->
+      <script>(function (v) { var f = matchMedia('(max-width: 768px)').matches ? 'worker-phone' : 'worker-turn-v2'; v.poster = 'assets/' + f + '-poster.jpg'; v.src = 'assets/' + f + '.mp4'; })(document.getElementById('heroWorker'));</script>
       <picture style="display:contents">
         <source media="(max-width: 768px)" srcset="assets/worker-phone-poster.jpg">
         <img src="assets/worker-turn-v2-poster.jpg" alt="Keylink worker holding a Keylink box" fetchpriority="high">
@@ -2732,7 +2731,7 @@
   <script src="js/home-mobile.js?v=3" defer></script>
   <script src="js/svc-selector.js" defer></script>
   <script src="js/specializations.js" defer></script>
-  <script src="js/worker-hero.js?v=3" defer></script>
+  <script src="js/worker-hero.js?v=4" defer></script>
   <script src="js/quote-desk.js" defer></script>
 </body>
 </html>

@@ -9482,8 +9482,12 @@ body.js-loading .svh__scroll-hint {
 
 /* ---- NAV: fit seven desktop links (Partners added) ---- */
 .nav__inner { gap: 14px; }
-.nav__links { gap: 0; }
-.nav__links a { padding: 8px 10px; }
+/* 6px gap so neighbouring highlight pills never touch; padding trimmed to pay for it */
+.nav__links { gap: 6px; }
+.nav__links a { padding: 8px 7px; }
+/* Below ~1260px the full row (7 links + phone + Log in + 2 buttons) cannot fit (it already overflowed before): drop phone, then Log in below 1100px */
+@media (max-width: 1259px) and (min-width: 1025px) { .nav__phone { display: none; } }
+@media (max-width: 1099px) and (min-width: 1025px) { .nav__login { display: none; } }
 .nav__actions { gap: 6px; }
 /* ---- Mobile drawer: scroll when taller than the screen ---- */
 .nav__mobile { overflow-y: auto; overscroll-behavior: contain; }

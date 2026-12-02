@@ -321,30 +321,50 @@
   const mobileClose = document.getElementById('mobileClose');
   const mobileOverlay = document.getElementById('mobileOverlay');
 
-  function openMenu() {
-    mobileMenu.classList.add('open');
-    if (mobileOverlay) mobileOverlay.classList.add('open');
-    hamburger.classList.add('open');
-    hamburger.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
+  function getDrawerFocusables() {
+    if (!mobileMenu) return [];
+    return Array.from(
+      mobileMenu.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    ).filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
   }
 
-  function closeMenu() {
+  function openMenu() {
+    if (!mobileMenu) return;
+    mobileMenu.classList.add('open');
+    if (mobileOverlay) mobileOverlay.classList.add('open');
+    if (hamburger) {
+      hamburger.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+    }
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => {
+      const target = mobileClose || getDrawerFocusables()[0];
+      if (target) target.focus({ preventScroll: true });
+    });
+  }
+
+  function closeMenu(restoreFocus) {
+    if (!mobileMenu) return;
     mobileMenu.classList.remove('open');
     if (mobileOverlay) mobileOverlay.classList.remove('open');
-    hamburger.classList.remove('open');
-    hamburger.setAttribute('aria-expanded', 'false');
+    if (hamburger) {
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
     document.body.style.overflow = '';
+    if (restoreFocus && hamburger && hamburger.getClientRects().length > 0) {
+      hamburger.focus({ preventScroll: true });
+    }
   }
 
   if (hamburger && mobileMenu) {
     hamburger.addEventListener('click', () => {
-      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+      mobileMenu.classList.contains('open') ? closeMenu(true) : openMenu();
     });
   }
 
-  if (mobileClose) mobileClose.addEventListener('click', closeMenu);
-  if (mobileOverlay) mobileOverlay.addEventListener('click', closeMenu);
+  if (mobileClose) mobileClose.addEventListener('click', () => closeMenu(true));
+  if (mobileOverlay) mobileOverlay.addEventListener('click', () => closeMenu(true));
 
   if (mobileMenu) {
     // Mark the current page in the phone menu, same link the desktop nav marks
@@ -353,11 +373,40 @@
       if (a.getAttribute('href') === cur.getAttribute('href')) a.setAttribute('aria-current', 'page');
     });
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) { closeMenu(); if (hamburger) hamburger.focus(); }
+      if (!mobileMenu.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = getDrawerFocusables();
+        if (!focusables.length) { e.preventDefault(); return; }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (e.shiftKey) {
+          if (active === first || !mobileMenu.contains(active)) {
+            e.preventDefault();
+            last.focus({ preventScroll: true });
+          }
+        } else {
+          if (active === last || !mobileMenu.contains(active)) {
+            e.preventDefault();
+            first.focus({ preventScroll: true });
+          }
+        }
+      }
     });
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', () => closeMenu(false));
     });
+    const desktopMq = window.matchMedia('(min-width: 1260px)');
+    const onDesktopSwitch = e => {
+      if (e.matches && mobileMenu.classList.contains('open')) closeMenu(false);
+    };
+    if (desktopMq.addEventListener) desktopMq.addEventListener('change', onDesktopSwitch);
+    else if (desktopMq.addListener) desktopMq.addListener(onDesktopSwitch);
   }
 
   // ---- OFFICE MOVE BANNER ----

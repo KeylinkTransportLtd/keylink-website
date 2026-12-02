@@ -660,10 +660,6 @@ body.js-loading .svh__scroll-hint {
   margin-right: 6px;
   vertical-align: -2px;
 }
-@media (max-width: 980px) and (min-width: 769px) {
-  .nav__phone { display: none; }
-  .nav__login { display: none; }
-}
 
 /* Divider in mobile menu */
 .nav__mobile-divider {
@@ -9485,9 +9481,6 @@ body.js-loading .svh__scroll-hint {
 /* 6px gap so neighbouring highlight pills never touch; padding trimmed to pay for it */
 .nav__links { gap: 6px; }
 .nav__links a { padding: 8px 7px; }
-/* Below ~1260px the full row (7 links + phone + Log in + 2 buttons) cannot fit (it already overflowed before): drop phone, then Log in below 1100px */
-@media (max-width: 1259px) and (min-width: 1025px) { .nav__phone { display: none; } }
-@media (max-width: 1099px) and (min-width: 1025px) { .nav__login { display: none; } }
 .nav__actions { gap: 6px; }
 /* ---- Mobile drawer: scroll when taller than the screen ---- */
 .nav__mobile { overflow-y: auto; overscroll-behavior: contain; }
@@ -9626,14 +9619,18 @@ body .faq-strip, .careers-strip:not(.pn-home) { padding-top: var(--kl-strip-y); 
    from the left, big heading-font links that rise in one by one,
    current page in gold, Book a Load + Book Appointment + call.
    ============================================================ */
-@media (max-width: 768px) {
+@media (max-width: 1259px) {
+  .nav__links { display: none; }
+  .nav__phone { display: none; }
+  .nav__login { display: none; }
   .nav__actions { display: none; }
-  .nav__hamburger { order: -1; width: 44px; height: 44px; padding: 10px; margin-left: -10px; align-items: flex-start; }
+  .nav__hamburger { display: flex; order: -1; width: 44px; height: 44px; padding: 10px; margin-left: -10px; align-items: flex-start; }
   .nav__hamburger span { width: 24px; }
   .nav__hamburger span:nth-child(2) { width: 18px; }
   .nav__logo { margin-left: auto; }
 
-  .nav__mobile { left: 0; right: auto; width: 100vw; height: 100dvh; background: #080d18;
+  .nav__mobile-overlay { display: block; }
+  .nav__mobile { display: flex; left: 0; right: auto; width: 100vw; height: 100dvh; background: #080d18;
     -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none;
     padding: 92px 28px 28px; gap: 0; transform: none;
     /* opens as a circle growing out of the menu button; closes faster than it opens */
@@ -9689,11 +9686,29 @@ body .faq-strip, .careers-strip:not(.pn-home) { padding-top: var(--kl-strip-y); 
 }
 @keyframes mmRise { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes mmFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1259px) and (prefers-reduced-motion: reduce) {
   .nav__mobile, .nav__mobile.open { clip-path: none; opacity: 0; transition: opacity 0.2s ease, visibility 0s linear 0.2s; }
   .nav__mobile.open { opacity: 1; transition: opacity 0.2s ease, visibility 0s; }
   .nav__mobile.open .nav__mobile-links a, .nav__mobile.open .nav__mobile-book, .nav__mobile.open .nav__mobile-footer { animation: none; }
   #mobileClose, .nav__mobile.open #mobileClose { opacity: 1; filter: none; transform: none; transition: none; }
+}
+@media (min-width: 769px) and (max-width: 1259px) {
+  .nav__mobile-overlay { z-index: 1001; }
+  .nav__mobile {
+    z-index: 1002;
+    width: min(400px, 100vw);
+    border-right: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 12px 0 56px rgba(0,0,0,0.5);
+  }
+  .nav__mobile.open {
+    clip-path: circle(160% at 32px 38px);
+  }
+  #mobileClose {
+    left: max(calc(var(--kl-gutter, 20px) - 10px), calc((100vw - 1200px) / 2 + var(--kl-gutter, 20px) - 10px));
+  }
+}
+@media (min-width: 769px) and (max-width: 1259px) and (prefers-reduced-motion: reduce) {
+  .nav__mobile, .nav__mobile.open { clip-path: none; }
 }
 
 /* ===== PHONE HOME HERO (owner pick 2026-11-19, Option B "photo card"):
@@ -9847,4 +9862,125 @@ body .cv-section__dots { display: none !important; }
 @media (max-width: 768px) {
   body:not(:has(#svh)) .section-title, body:not(:has(#svh)) .sv-h2, body:not(:has(#svh)) .cv-title, body:not(:has(#svh)) .pn-home__title, body:not(:has(#svh)) .careers-strip__title { margin-bottom: 16px; }
   body:not(:has(#svh)) .section-sub, body:not(:has(#svh)) .sv-sub, body:not(:has(#svh)) .cv-sub { margin-bottom: 40px; }
+}
+
+
+/* ============================================================
+   HOME PAGE FLUID SCALING (1025-1440px, exact base match >= 1440px)
+   Scoped to homepage via body:has(#svh) and >= 1025px so <= 1024px,
+   <= 768px, and sub-pages remain unchanged.
+   ============================================================ */
+@media (min-width: 1025px) {
+  body:has(#svh) .svh__status {
+    padding: clamp(7px, calc(2.11px + 0.482vw), 9px) clamp(16px, calc(1.23px + 1.446vw), 22px) clamp(7px, calc(2.11px + 0.482vw), 9px) clamp(11px, calc(3.64px + 0.723vw), 14px);
+    margin-bottom: clamp(12px, calc(-7.71px + 1.928vw), 20px);
+  }
+  body:has(#svh) .svh__status-text {
+    font-size: clamp(0.78rem, calc(6.99px + 0.54vw), 0.92rem);
+  }
+  body:has(#svh) .svh__title {
+    font-size: clamp(54px, calc(-29.93px + 8.193vw), 88px);
+    margin-bottom: clamp(14px, calc(-0.77px + 1.446vw), 20px);
+  }
+  body:has(#svh) .svh__sub {
+    font-size: clamp(0.875rem, calc(9.11px + 0.482vw), 1rem);
+    margin-bottom: clamp(18px, calc(-6.65px + 2.41vw), 28px);
+  }
+  body:has(#svh) .svh__actions .btn {
+    font-size: clamp(0.82rem, calc(8.04px + 0.501vw), 0.95rem);
+    padding: clamp(10px, calc(2.64px + 0.723vw), 13px) clamp(15px, calc(-12.12px + 2.651vw), 26px);
+  }
+  body:has(#svh) .svh__link {
+    font-size: clamp(0.85rem, calc(9.69px + 0.386vw), 0.95rem);
+  }
+  body:has(#svh) .svh__stats {
+    margin-top: clamp(18px, calc(-16.52px + 3.373vw), 32px);
+    padding-top: clamp(14px, calc(-10.65px + 2.41vw), 24px);
+  }
+  body:has(#svh) .svh__stat {
+    padding: 0 clamp(10px, calc(-24.52px + 3.373vw), 24px);
+  }
+  body:has(#svh) .svh__stat:first-child { padding-left: 0; }
+  body:has(#svh) .svh__stat-num {
+    font-size: clamp(1.25rem, calc(0.29px + 1.928vw), 1.75rem);
+  }
+  /* Keep scroll hint clear of the 4th stat at 1025-1399px; exact 58% at >= 1440px */
+  body:has(#svh) .svh__scroll-hint {
+    left: clamp(58%, 835px, calc(100% - 110px));
+  }
+
+  body:has(#svh) .trust-bar__inner {
+    gap: clamp(14px, calc(-50.17px + 6.265vw), 40px);
+  }
+  body:has(#svh) .section-title {
+    font-size: clamp(2.7rem, calc(-0.22px + 4.241vw), 3.8rem);
+  }
+  body:has(#svh) .section-sub {
+    font-size: clamp(0.95rem, calc(9.33px + 0.578vw), 1.1rem);
+  }
+  body:has(#svh) .svc-sel__title {
+    font-size: clamp(1.1rem, calc(7.77px + 0.964vw), 1.35rem);
+  }
+  body:has(#svh) .svc-sel__more > span {
+    font-size: clamp(0.9rem, calc(10.49px + 0.386vw), 1rem);
+  }
+  body:has(#svh) .spec-roll-container {
+    font-size: clamp(4.2rem, calc(-3.89px + 6.94vw), 6rem);
+  }
+  body:has(#svh) .spec-roll-outer {
+    height: clamp(4.5rem, calc(-3.03px + 7.325vw), 6.4rem);
+  }
+  body:has(#svh) .spec-context {
+    font-size: clamp(0.92rem, calc(9.64px + 0.501vw), 1.05rem);
+  }
+  body:has(#svh) .proc__drum-panel {
+    padding: clamp(36px, calc(-13.34px + 4.819vw), 56px) clamp(28px, calc(-21.34px + 4.819vw), 48px);
+  }
+  body:has(#svh) .proc__sub {
+    font-size: clamp(0.9rem, calc(10.49px + 0.386vw), 1rem);
+  }
+  body:has(#svh) .erp-copy {
+    max-width: clamp(460px, calc(213.07px + 24.096vw), 560px);
+  }
+  body:has(#svh) .erp-sub {
+    font-size: clamp(0.92rem, calc(9.64px + 0.501vw), 1.05rem);
+  }
+  body:has(#svh) .coverage-m {
+    gap: clamp(32px, calc(-37.11px + 6.747vw), 60px);
+  }
+  body:has(#svh) .coverage-m__title {
+    font-size: clamp(1.95rem, calc(5.56px + 2.506vw), 2.6rem);
+  }
+  body:has(#svh) .coverage-m__sub {
+    font-size: clamp(0.95rem, calc(10.12px + 0.501vw), 1.08rem);
+  }
+  body:has(#svh) .routes-sub {
+    font-size: clamp(0.9rem, calc(10.49px + 0.386vw), 1rem);
+  }
+  body:has(#svh) .faq-strip__title {
+    font-size: clamp(30px, calc(5.35px + 2.41vw), 40px);
+  }
+  body:has(#svh) .blog-slider__title {
+    font-size: clamp(3rem, calc(0.62px + 4.627vw), 4.2rem);
+  }
+  body:has(#svh) .bal-grid {
+    grid-template-columns: 1fr clamp(420px, calc(271.85px + 14.458vw), 480px);
+    gap: clamp(36px, calc(-33.11px + 6.747vw), 64px);
+  }
+  body:has(#svh) .bal-card__title {
+    font-size: clamp(1.1rem, calc(11.73px + 0.578vw), 1.25rem);
+  }
+  body:has(#svh) .careers-strip:not(.pn-home) .careers-strip__inner {
+    gap: clamp(36px, calc(-23.23px + 5.783vw), 60px);
+  }
+  body:has(#svh) .careers-strip:not(.pn-home) .careers-strip__video-wrap {
+    flex: 0 0 clamp(340px, calc(142.46px + 19.277vw), 420px);
+    max-width: clamp(340px, calc(142.46px + 19.277vw), 420px);
+  }
+}
+@media (min-width: 1025px) and (max-width: 1259px) {
+  /* Keep stats row inside the left scrim column so it never spills across the truck */
+  body:has(#svh) .svh__stat-label { white-space: normal; }
+  /* Hide the floating section rail where .container touches viewport edges so it never covers content or arrows */
+  body:has(#svh) .hp-rail { display: none; }
 }

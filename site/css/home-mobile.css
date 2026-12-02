@@ -27,7 +27,7 @@
   .gradient-band > * { position: relative; z-index: 1; }
 
   /* white sections share one padding and one header style */
-  #home-services, #how-it-works, .savings-callout, #home-partners,
+  #home-services, #how-it-works, #home-partners,
   #home-coverage, #routes, body .faq-strip, body .careers-strip:not(.pn-home), #homeBlog {
     background: #fff; padding: var(--kla-pad) 0 calc(var(--kla-pad) + 8px);
   }
@@ -75,7 +75,7 @@
 
   /* the one gold CTA per white section (the site's solid gold on white) */
   #home-services .svc-header__cta, #how-it-works .btn--teal,
-  .savings-callout .btn--teal, #home-partners .btn--teal, #routes .routes-cta,
+  #home-partners .btn--teal, #routes .routes-cta,
   .faq-strip__cta, body .careers-strip:not(.pn-home) .careers-strip__cta .btn {
     display: flex !important; width: 100%; justify-content: center; align-items: center; gap: 8px;
     min-height: 50px; padding: 14px 20px !important; border-radius: 14px;
@@ -85,18 +85,18 @@
     box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 18px rgba(240,148,10,0.25);
     transition: transform 160ms var(--kla-ease), box-shadow 160ms var(--kla-ease);
   }
-  #home-services .svc-header__cta, #how-it-works .btn--teal, .savings-callout .btn--teal,
+  #home-services .svc-header__cta, #how-it-works .btn--teal,
   #home-partners .btn--teal, #routes .routes-cta {
     --cta-rest-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 18px rgba(240,148,10,0.25);
   }
-  #how-it-works .btn--teal, .savings-callout .btn--teal,
+  #how-it-works .btn--teal,
   #home-partners .btn--teal, #routes .routes-cta {
     --cta-circle-color: rgba(200,120,0,0.22);
   }
 
   /* press feedback, one language */
   .kla-press, #home-services .svc-header__cta, #how-it-works .btn--teal,
-  .savings-callout .btn--teal, #home-partners .btn--teal, #routes .routes-cta, .faq-strip__cta,
+  #home-partners .btn--teal, #routes .routes-cta, .faq-strip__cta,
   body .careers-strip:not(.pn-home) .careers-strip__cta .btn, .coverage-m__cta,
   .svc-card__cta, .faq-strip__pill, .blog-tab, .btn--blog-all, .erp-cta-row .btn, .bal-form__submit,
   .kla-more {
@@ -109,7 +109,7 @@
     transform: scale(0.97) !important;
   }
 
-  #home-services .svc-header__cta, #how-it-works .btn--teal, .savings-callout .btn--teal,
+  #home-services .svc-header__cta, #how-it-works .btn--teal,
   #home-partners .btn--teal, #routes .routes-cta, #live-visibility .erp-cta-row .btn--teal {
     transition: scale 160ms var(--kla-ease);
   }
@@ -226,13 +226,12 @@
   }
   .kla-rail__dot.is-on { border-color: var(--kla-teal); background: var(--kla-teal); color: #fff; }
 
-  /* ---------- 05 savings ---------- */
-  .savings-callout .container > div { gap: 14px; align-items: flex-start; text-align: left; }
-  .savings-callout .container > div > div { align-items: flex-start; max-width: none; }
-  .savings-callout .container > div > div:first-child > div:first-child { color: var(--kla-teal) !important; font-size: 0.72rem !important; letter-spacing: 0.14em !important; margin-bottom: 12px !important; }
-  .savings-callout .container > div > div:first-child > div:last-child { font-size: 2.35rem !important; font-weight: 400 !important; letter-spacing: 0.03em; text-transform: uppercase; color: var(--kla-ink) !important; }
-  .savings-callout .container p { color: var(--kla-ink2) !important; line-height: 1.6 !important; margin-bottom: 18px !important; }
-  .savings-callout .btn--teal { width: 100%; }
+  /* ---------- 05 savings (network rates + quote desk) ---------- */
+  .savings-callout.nr { background: #fff; padding-block: 40px 56px; margin: 0; }
+  .savings-callout.nr .nr__wrap { padding: 0 16px; }
+  .savings-callout.nr .nr__grid { gap: 14px; }
+  .savings-callout.nr .nr__title { font-size: clamp(2rem, 1.35rem + 3.4vw, 2.35rem); line-height: 0.98; }
+  .savings-callout.nr .nr__body { font-size: 0.9375rem; line-height: 1.5; margin: 8px 0 14px; }
 
   /* ---------- 06 ERP (navy, tidied) ---------- */
   #live-visibility { padding-bottom: 56px; }

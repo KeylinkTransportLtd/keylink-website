@@ -19,19 +19,6 @@
   var spot = document.getElementById('heroSpot');
   if (!card || !v || !spot) return;
 
-  var isPhone = window.matchMedia('(max-width: 768px)').matches;
-  v.poster = isPhone ? 'assets/worker-phone-poster.jpg' : 'assets/worker-turn-v2-poster.jpg';
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  // Phones (<=768px, even with a mouse) and touch devices: play once and stop on the last frame (owner 2026-12-01).
-  // iPhone shows a blank box when an unplayed video is seeked every frame, so phones never scrub.
-  if (isPhone || window.matchMedia('(hover: none)').matches) {
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {}); // autoplay blocked (Low Power Mode): poster stays
-    return;
-  }
-
   function measure() {
     var s = v.parentNode.getBoundingClientRect();
     var c = card.getBoundingClientRect();
@@ -46,7 +33,9 @@
   v.addEventListener('loadedmetadata', measure);
   measure();
 
-  var touch = false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var touch = window.matchMedia('(hover: none)').matches;
   var target = 0;
   var cur = 0;
   var sx = 0;

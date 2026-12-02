@@ -54,7 +54,6 @@
     body.js-loading .svh__title-line{opacity:0;transform:translateY(36px);animation:none!important}
     body.js-loading .svh__sub{opacity:0;transform:translateY(22px)}
     body.js-loading .svh__actions{opacity:0;transform:translateY(22px)}
-    body.js-loading .svh__scroll-hint{opacity:0}
     .gsap-reveal,.gsap-reveal-left,.gsap-reveal-right,.testimonials-slider{opacity:0}
     /* Anti-FOUC: hide mobile drawer until main.css applies */
     .nav__mobile{display:none}.nav__mobile-overlay{display:none}
@@ -65,14 +64,12 @@
     .nav__logo img{height:44px;width:auto}
     .nav__links{display:flex;align-items:center;gap:4px;list-style:none}
     .nav__links a{display:inline-flex;align-items:center;padding:8px 13px;border-radius:8px;font-size:.88rem;font-weight:500;color:rgba(232,237,245,0.75);text-decoration:none;white-space:nowrap}
-    .svh{height:300vh;background:#fff;position:relative}
-    .svh__sticky{position:sticky;top:0;height:100vh;width:100%;background:#fff!important;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding-top:80px}
-    .svh__video{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;padding:24px 48px 24px 16px}
-    .svh__overlay{padding:0 32px 0 64px;z-index:3}
+    .svh{position:relative;min-height:100svh;background:#0A1120;overflow:hidden;display:flex;align-items:center;padding:calc(76px + clamp(24px,4vh,48px)) 0 clamp(32px,5vh,56px)}
   </style>
-  <link rel="stylesheet" href="css/main.css?v=65">
-  <link rel="stylesheet" href="css/home-mobile.css?v=5">
-  <noscript><link rel="stylesheet" href="css/main.css?v=65"></noscript>
+  <link rel="stylesheet" href="css/main.css?v=66">
+  <link rel="stylesheet" href="css/home-mobile.css?v=6">
+  <link rel="stylesheet" href="css/quote-desk.css?v=1">
+  <noscript><link rel="stylesheet" href="css/main.css?v=66"></noscript>
   <style>
     /* ================================================================
        HOME PAGE PROGRESS RAIL
@@ -679,100 +676,48 @@
     </div>
   </div>
 
-  <!-- ======= SCROLL VIDEO HERO ======= -->
-  <!--
-    SVH: 300vh scroll distance — video scrubs from full truck → empty truck.
-    Headline + CTAs are overlaid at the bottom-left over the full-bleed video.
-    Background: white. Nav automatically switches to dark text while in this section.
-  -->
+  <!-- ======= HERO: worker turns toward the cursor ======= -->
   <section class="svh" id="svh" aria-label="Hero section">
-    <div class="svh__sticky">
-
-      <!-- Full-bleed scroll-scrubbed video — the whole hero canvas -->
-      <video class="svh__video" id="heroVideo"
-             muted playsinline preload="none" disableRemotePlayback
-             aria-label="Keylink Transport truck animation showing the load getting delivered as you scroll">
-        <source src="assets/hero-scroll.mp4" type="video/mp4">
-      </video>
-
-      <!-- Overlay: headline + CTAs (split for mobile sandwich layout) -->
-      <div class="svh__overlay">
-
-        <!-- TOP: status badge + headline -->
-        <div class="svh__overlay-top">
-          <!-- Live status badge — changes as you scroll -->
-          <div class="svh__status" id="svhStatus" aria-live="polite">
-            <span class="svh__status-dot"></span>
-            <span class="svh__status-text" id="svhStatusText">Loaded &amp; Ready</span>
-          </div>
-
-          <h1 class="svh__title">
-            <span class="svh__title-line" style="display:block;">Full Truckload or Not.</span>
-            <span class="svh__title-line" style="display:block;overflow:hidden;"><em id="svhTitleSwap" style="display:inline-block;">No Surprises.</em></span>
-          </h1>
+    <div class="svh__spot" id="heroSpot"></div>
+    <div class="svh__copy">
+      <div class="svh__top">
+        <div class="svh__status">
+          <span class="svh__status-dot"></span>
+          <span class="svh__status-text">Loaded &amp; Ready</span>
         </div>
-
-        <!-- BOTTOM: subtitle + CTAs -->
-        <div class="svh__overlay-bottom">
-          <p class="svh__sub">
-            BC-based, with 15 years of accumulated experience moving produce,
-            perishables, and nursery products across Canada and into the US,
-            including dedicated runs to Home Depot distribution centres.
-          </p>
-
-          <div class="svh__actions">
-            <a href="contact.html#appointment" class="btn btn--teal nav__cta-appointment" data-cta="appointment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Appointment</a>
+        <h1 class="svh__title">
+          <span class="svh__title-line">Full Truckload or Not.</span>
+          <span class="svh__title-line"><em>No Delays.</em></span>
+        </h1>
+      </div>
+      <div class="svh__bottom">
+        <p class="svh__sub">
+          BC-based, with 15 years of accumulated experience moving produce,
+          perishables, and nursery products across Canada and into the US,
+          including dedicated runs to Home Depot distribution centres.
+        </p>
+        <div class="svh__actions">
+          <a href="contact.html#appointment" class="btn btn--teal nav__cta-appointment" data-cta="appointment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Book Appointment</a>
           <a href="contact.html" class="btn btn--gold">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-              Get a Free Quote
-            </a>
-            <a href="services.html" class="svh__link">Our Services</a>
-          </div>
-
-          <!-- Inline stats -->
-          <div class="svh__stats">
-            <div class="svh__stat">
-              <span class="svh__stat-num">2019</span>
-              <span class="svh__stat-label">Founded in BC</span>
-            </div>
-            <div class="svh__stat-divider"></div>
-            <div class="svh__stat">
-              <span class="svh__stat-num">$<span class="counter" data-target="750">750</span>K</span>
-              <span class="svh__stat-label">ICBC Insured (BIPD)</span>
-            </div>
-            <div class="svh__stat-divider"></div>
-            <div class="svh__stat">
-              <span class="svh__stat-num"><span class="counter" data-target="100">100</span>%</span>
-              <span class="svh__stat-label">On-Time Commitment</span>
-            </div>
-            <div class="svh__stat-divider"></div>
-            <div class="svh__stat">
-              <span class="svh__stat-num"><span class="counter" data-target="5">5</span>★</span>
-              <span class="svh__stat-label">Broker &amp; Customer Rating</span>
-            </div>
-          </div>
-
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Get a Free Quote
+          </a>
+          <a href="services.html" class="svh__link">Our Services</a>
         </div>
-
+        <div class="svh__stats">
+          <div class="svh__stat"><span class="svh__stat-num">2019</span><span class="svh__stat-label">Founded in BC</span></div>
+          <div class="svh__stat-divider"></div>
+          <div class="svh__stat"><span class="svh__stat-num">$<span class="counter" data-target="750">750</span>K</span><span class="svh__stat-label">ICBC Insured (BIPD)</span></div>
+          <div class="svh__stat-divider"></div>
+          <div class="svh__stat"><span class="svh__stat-num"><span class="counter" data-target="100">100</span>%</span><span class="svh__stat-label">On-Time Commitment</span></div>
+          <div class="svh__stat-divider"></div>
+          <div class="svh__stat"><span class="svh__stat-num"><span class="counter" data-target="5">5</span>★</span><span class="svh__stat-label">Broker &amp; Customer Rating</span></div>
+        </div>
       </div>
-
-      <!-- Scroll hint — fades out once scrolling starts -->
-      <div class="svh__scroll-hint" id="svhScrollHint" aria-hidden="true">
-        <span class="svh__scroll-label"><span class="svh__scroll-label-text">Scroll to explore</span></span>
-        <div class="svh__scroll-line"></div>
-        <svg class="svh__mouse-icon" viewBox="0 0 20 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-          <rect x="1" y="1" width="18" height="28" rx="9"/>
-          <circle class="svh__mouse-wheel" cx="10" cy="9" r="2" fill="currentColor" stroke="none"/>
-        </svg>
-      </div>
-
-      <!-- Gold progress bar along the bottom edge -->
-      <div class="svh__progress" aria-hidden="true">
-        <div class="svh__progress-bar" id="svhProgressBar"></div>
-      </div>
-
+    </div>
+    <div class="svh__stage">
+      <video id="heroWorker" src="assets/worker-turn.mp4" poster="assets/worker-turn-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
+      <img src="assets/worker-turn-poster.jpg" alt="Keylink worker holding a Keylink box" fetchpriority="high">
     </div>
   </section>
 
@@ -1332,22 +1277,227 @@
 
   </section>
 
-  <!-- ======= SAVINGS CALLOUT ======= -->
-  <section class="savings-callout" style="background:#fff;" aria-label="Savings highlight">
-    <div class="container">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;">
-        <div class="gsap-reveal">
-<div style="font-family:var(--font-head);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;color:#111;line-height:1.1;">
-            Network rates, not<br><span style="color:var(--teal);">carrier direct</span> pricing.
-          </div>
+  <!-- ======= NETWORK RATES (white) ======= -->
+  <section class="savings-callout nr" aria-label="Savings highlight">
+    <div class="nr__wrap">
+      <div class="nr__grid">
+        <div class="nr__copy">
+          <h2 class="nr__title">Network rates, not<br><span>carrier direct</span> pricing.</h2>
+          <p class="nr__body">Keylink quotes through its partner-carrier network, so a small shipper gets network rates instead of one carrier&rsquo;s direct rate.</p>
+          <a href="contact.html" class="btn btn--teal"><span>Start a Quote <span class="cta-arrow">&rarr;</span></span></a>
         </div>
-        <div class="gsap-reveal" style="max-width:400px;">
-          <p style="color:#333;line-height:1.7;margin-bottom:24px;">
-            Keylink quotes through its partner-carrier network, so a small shipper gets network rates instead of one carrier's direct rate.
-          </p>
-          <a href="contact.html" class="btn btn--teal">
-            <span>Start a Quote <span class="cta-arrow">&rarr;</span></span>
-          </a>
+        <div class="nr__desk">
+          <div class="qd desk" data-desk aria-label="Keylink quote desk workflow">
+            <div class="desk__bar">
+              <div class="desk__brand">
+                <img src="assets/logo-keylink.png" alt="Keylink Transport" width="599" height="204" class="desk__logo">
+                <span class="desk__sep" aria-hidden="true"></span>
+                <span class="desk__console-name"><span class="desk__pulse-dot" aria-hidden="true"></span>Quote desk</span>
+              </div>
+              <div class="desk__tabs" role="tablist" aria-label="Example freight lanes">
+                <button type="button" class="tab" role="tab" aria-selected="true" data-lane="0" data-text="California">California</button>
+                <button type="button" class="tab" role="tab" aria-selected="false" data-lane="1" data-text="Toronto">Toronto</button>
+                <button type="button" class="tab" role="tab" aria-selected="false" data-lane="2" data-text="Seattle">Seattle</button>
+                <button type="button" class="tab" role="tab" aria-selected="false" data-lane="3" data-text="Alberta">Alberta</button>
+              </div>
+            </div>
+
+            <div class="m-stepper" role="tablist" aria-label="Quote desk stages" data-m-stepper>
+              <button type="button" class="m-step" role="tab" aria-selected="true" data-m-step="0" data-step-state="active">
+                <span class="m-step__label"><span class="num">1</span> Request</span>
+                <span class="m-step__track" aria-hidden="true"><span class="m-step__fill"></span></span>
+              </button>
+              <button type="button" class="m-step" role="tab" aria-selected="false" data-m-step="1" data-step-state="todo">
+                <span class="m-step__label"><span class="num">2</span> Match</span>
+                <span class="m-step__track" aria-hidden="true"><span class="m-step__fill"></span></span>
+              </button>
+              <button type="button" class="m-step" role="tab" aria-selected="false" data-m-step="2" data-step-state="todo">
+                <span class="m-step__label"><span class="num">3</span> Checks</span>
+                <span class="m-step__track" aria-hidden="true"><span class="m-step__fill"></span></span>
+              </button>
+              <button type="button" class="m-step" role="tab" aria-selected="false" data-m-step="3" data-step-state="todo">
+                <span class="m-step__label"><span class="num">4</span> Quote</span>
+                <span class="m-step__track" aria-hidden="true"><span class="m-step__fill"></span></span>
+              </button>
+            </div>
+
+            <div class="m-lane-bar" aria-live="polite">
+              <span class="m-lane-bar__route">
+                <span>Abbotsford, BC</span>
+                <svg class="load__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <span data-m-dest>California</span>
+              </span>
+              <span class="m-lane-bar__dist num" data-m-dist>~1,920 km</span>
+            </div>
+
+            <div class="desk__stage" data-stage>
+              <!-- Stage 1: Load Request -->
+              <section class="panel desk__load is-active" data-panel="load" aria-label="Stage 1: Load request">
+                <div class="stage-head">
+                  <h3 class="stage-kicker"><span class="stage-step num">1</span>Load request</h3>
+                  <span class="corridor-pill" data-corridor-pill data-border="true">
+                    <span class="corridor-pill__dot" aria-hidden="true"></span>
+                    <span data-corridor-text>Cross-border I-5 corridor</span>
+                  </span>
+                </div>
+                <div class="load__route">
+                  <div class="load__lane">
+                    <span>Abbotsford, BC</span>
+                    <svg class="load__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <span data-dest>California</span>
+                  </div>
+                  <span class="load__dist num" data-dist>~1,920 km</span>
+                </div>
+                <div class="load__specs" data-specs>
+                  <div class="spec"><span class="spec__k">Equipment</span><span class="spec__v num">53-foot reefer</span></div>
+                  <div class="spec" data-reefer="true"><span class="spec__k">Temperature</span><span class="spec__v num">-25&deg;C to +15&deg;C &middot; Pre&#8209;cooled</span></div>
+                  <div class="spec"><span class="spec__k">Freight</span><span class="spec__v">Produce &amp; seafood</span></div>
+                  <div class="spec"><span class="spec__k">Drops</span><span class="spec__v">Single or multiple drops</span></div>
+                </div>
+              </section>
+
+              <!-- Stage 2: Partner-Carrier Matching -->
+              <section class="panel desk__match is-active" data-panel="match" aria-label="Stage 2: Partner-carrier matching">
+                <div class="stage-head">
+                  <h3 class="stage-kicker"><span class="stage-step num">2</span>Partner-carrier network</h3>
+                  <span class="stage-status is-ok" data-match-status>Partner matched</span>
+                </div>
+                <div class="match" data-match>
+                  <svg class="match__beams" aria-hidden="true"></svg>
+                  <div class="match__list">
+                    <div class="carrier-row" data-carrier="dryvan" data-state="skipped">
+                      <div class="carrier-row__thumb"><img src="assets/qd-carrier-dryvan.webp" alt="53-foot dry van truck" width="400" height="241"></div>
+                      <div class="carrier-row__meta">
+                        <div class="carrier-row__name">Dry van partner</div>
+                        <div class="carrier-row__spec num">53-foot &middot; 20&ndash;26 pallets &middot; No co-loading</div>
+                      </div>
+                      <span class="carrier-badge" data-badge>Skipped</span>
+                    </div>
+
+                    <div class="carrier-row" data-carrier="reefer" data-state="matched">
+                      <div class="carrier-row__thumb"><img src="assets/qd-carrier-reefer.webp" alt="53-foot refrigerated truck" width="400" height="242"></div>
+                      <div class="carrier-row__meta">
+                        <div class="carrier-row__name">Reefer partner</div>
+                        <div class="carrier-row__spec num">53-foot &middot; -25&deg;C to +15&deg;C &middot; Pre-cooled</div>
+                      </div>
+                      <span class="carrier-badge" data-badge>
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>
+                        Matched
+                      </span>
+                    </div>
+
+                    <div class="carrier-row is-mobile-hide" data-carrier="straight" data-state="skipped">
+                      <div class="carrier-row__thumb"><img src="assets/qd-carrier-straight.webp" alt="Partner straight truck with tailgate" width="400" height="306"></div>
+                      <div class="carrier-row__meta">
+                        <div class="carrier-row__name">Straight truck partner</div>
+                        <div class="carrier-row__spec num">5 &amp; 10 ton &middot; Railgates &amp; tailgates</div>
+                      </div>
+                      <span class="carrier-badge" data-badge>Skipped</span>
+                    </div>
+                  </div>
+
+                  <div class="match__hub">
+                    <div class="hub-node is-locked" data-hub>
+                      <img src="assets/qd-hub.webp" alt="Keylink Transport dispatch hub" width="640" height="497" class="hub-node__img">
+                      <div class="hub-node__foot">
+                        <div class="hub-node__title">Keylink</div>
+                        <div class="hub-node__sub" data-hub-sub>Reefer lane locked</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Stage 3: Compliance Checklist -->
+              <section class="panel desk__comp is-active" data-panel="comp" aria-label="Stage 3: Carrier and lane compliance">
+                <div class="stage-head">
+                  <h3 class="stage-kicker"><span class="stage-step num">3</span>Compliance</h3>
+                  <span class="stage-status is-ok" data-comp-status>Verified</span>
+                </div>
+                <div class="comp__grid" data-comp-grid>
+                  <div class="comp__item" data-comp="usdot" data-state="checked">
+                    <span class="comp__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                    <span class="comp__label"><abbr class="acr">USDOT</abbr> <span class="num">2832041</span></span>
+                    <span class="comp__na">N/A</span>
+                  </div>
+                  <div class="comp__item" data-comp="mc" data-state="checked">
+                    <span class="comp__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                    <span class="comp__label"><abbr class="acr">MC</abbr> <span class="num">946449</span></span>
+                    <span class="comp__na">N/A</span>
+                  </div>
+                  <div class="comp__item" data-comp="icbc" data-state="checked">
+                    <span class="comp__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                    <span class="comp__label"><span class="num">$750K</span> <abbr class="acr">ICBC</abbr> insured</span>
+                    <span class="comp__na">N/A</span>
+                  </div>
+                  <div class="comp__item" data-comp="fast" data-state="checked">
+                    <span class="comp__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                    <span class="comp__label"><abbr class="acr">FAST</abbr>-ready drivers</span>
+                    <span class="comp__na">N/A</span>
+                  </div>
+                  <div class="comp__item" data-comp="customs" data-state="checked">
+                    <span class="comp__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                    <span class="comp__label">Customs documents</span>
+                    <span class="comp__na">N/A</span>
+                  </div>
+                  <div class="comp__item" data-comp="fsma" data-state="checked">
+                    <span class="comp__icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+                    <span class="comp__label"><abbr class="acr">FSMA</abbr>-trained drivers</span>
+                    <span class="comp__na">N/A</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Stage 4: Result + Tracking Hand-Off -->
+              <div class="desk__out" data-panel="out" aria-label="Stage 4: Quote result and tracking hand-off">
+                <section class="out-card out-quote is-ready" data-out="quote" aria-label="Quote result">
+                  <div class="out-card__head">
+                    <h3 class="stage-kicker"><span class="stage-step num">4</span>Result</h3>
+                    <span class="pill pill--gold">One quote</span>
+                  </div>
+                  <div class="quote-body">
+                    <div class="quote-body__thumb"><img src="assets/qd-shipper.webp" alt="Shipper loading dock" width="400" height="439"></div>
+                    <div>
+                      <div class="quote-body__title">One quote for the shipper</div>
+                      <div class="quote-body__sub" data-quote-sub>Network rate via Keylink&rsquo;s partner-carrier desk</div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="out-card out-track is-ready" data-out="track" aria-label="Tracking hand-off">
+                  <div class="out-card__head">
+                    <h3 class="stage-kicker">Tracking hand-off</h3>
+                    <span class="pill pill--teal">Private link</span>
+                  </div>
+                  <div class="track-linkbar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <rect x="4" y="11" width="16" height="9" rx="2"/>
+                      <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                    </svg>
+                    <span>Private tracking link &middot; No logins</span>
+                  </div>
+                  <div class="track-chips">
+                    <div class="track-chip">
+                      <span class="track-chip__dot" aria-hidden="true"></span>
+                      <span>Live <abbr class="acr">GPS</abbr> &amp; <abbr class="acr">ETA</abbr></span>
+                    </div>
+                    <div class="track-chip">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <path d="M14 2v6h6"/>
+                      </svg>
+                      <span><abbr class="acr">BOL</abbr> &amp; <abbr class="acr">POD</abbr> in one place</span>
+                    </div>
+                  </div>
+                </section>
+
+                <div class="m-rm-summary" data-rm-summary aria-label="Lane summary">
+                  <div class="m-rm-summary__row"><span class="m-rm-summary__dot" aria-hidden="true"></span><span data-rm-equip>53-foot reefer &middot; -25&deg;C to +15&deg;C</span></div>
+                  <div class="m-rm-summary__row"><span class="m-rm-summary__check" aria-hidden="true">&#10003;</span><span data-rm-comp><abbr class="acr">USDOT</abbr> <span class="num">2832041</span> &middot; <abbr class="acr">MC</abbr> <span class="num">946449</span> &middot; <span class="num">$750K</span> <abbr class="acr">ICBC</abbr> &middot; <abbr class="acr">FAST</abbr> &middot; Customs &middot; <abbr class="acr">FSMA</abbr></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -2470,7 +2620,7 @@
   <!-- GSAP -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="js/main.js?v=17" defer></script>
+  <script src="js/main.js?v=18" defer></script>
   <script>
     (function () {
       var track = document.querySelector('.logo-marquee-track');
@@ -2576,5 +2726,7 @@
   <script src="js/home-mobile.js?v=3" defer></script>
   <script src="js/svc-selector.js" defer></script>
   <script src="js/specializations.js" defer></script>
+  <script src="js/worker-hero.js" defer></script>
+  <script src="js/quote-desk.js" defer></script>
 </body>
 </html>

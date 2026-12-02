@@ -50,7 +50,6 @@
     gsap.set('.svh__title-line',    { y: 36,  opacity: 0 });
     gsap.set('.svh__sub',           { y: 22,  opacity: 0 });
     gsap.set('.svh__actions',       { y: 22,  opacity: 0 });
-    gsap.set('.svh__scroll-hint',   { opacity: 0 });
 
     // CSS hiding can now be released — GSAP owns every element's state
     document.body.classList.remove('js-loading');
@@ -111,13 +110,7 @@
         y: 0, opacity: 1,
         duration: 0.7,
         ease: 'back.out(1.4)'
-      }, 1.05)
-
-      // 9 — Scroll hint: fade in immediately on load
-      .to('.svh__scroll-hint', {
-        opacity: 1,
-        duration: 0.3
-      }, 0.1);
+      }, 1.05);
   }
 
   // Run entrance animation immediately (no preloader)
@@ -133,186 +126,6 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-  }
-
-  // ---- SCROLL VIDEO HERO — video scrubbing ----
-  const heroVideo = document.getElementById('heroVideo');
-  const svhProgressBar = document.getElementById('svhProgressBar');
-  const svhScrollHint = document.getElementById('svhScrollHint');
-  const svhStatusText  = document.getElementById('svhStatusText');
-  const svhTitleSwap   = document.getElementById('svhTitleSwap');
-  const svhLabelText   = svhScrollHint ? svhScrollHint.querySelector('.svh__scroll-label-text') : null;
-  let   svhLabelPhase  = 0; // 0 = "Scroll to explore", 1 = "Keep scrolling"
-
-  // Headline second-line phrases tied to scroll progress
-  const TITLE_STAGES = [
-    { at: 0.0,  text: 'No Surprises.' },
-    { at: 0.33, text: 'No Delays.'    },
-    { at: 0.66, text: 'No Hassle.'    },
-  ];
-  let lastTitleIndex = -1;
-
-  // Status labels that change as truck empties
-  const STATUS_STAGES = [
-    { at: 0.0,  label: 'Loading Up',       dotColor: '#F0A820' },  // gold — doors open, freight in
-    { at: 0.33, label: 'Securing Load',    dotColor: '#22a092' },  // teal — loading
-    { at: 0.66, label: 'Sealed & Checked', dotColor: '#22a092' },  // teal — doors closing
-    { at: 0.9,  label: 'Ready to Roll ✓',  dotColor: '#2DBD6E' },  // green — ready to depart
-  ];
-  let lastStageIndex = -1;
-
-  if (svhSection && heroVideo) {
-    const isMobile = window.innerWidth <= 768;
-
-    if (isMobile) {
-      // Mobile: autoplay loop — scroll-scrubbing video is too heavy on phones
-      // (it janks the whole page scroll / causes hard stops), so loop instead
-      heroVideo.loop = true;
-      heroVideo.muted = true;
-      heroVideo.setAttribute('playsinline', '');
-      heroVideo.play().catch(() => {});
-    } else {
-      // Desktop: scroll-scrub the video
-      heroVideo.muted = true;
-      heroVideo.preload = 'auto';
-      heroVideo.pause();
-
-      let videoReady  = false;
-      let targetTime  = 0;
-      let currentTime = 0;
-      let rafId       = null;
-      let seeking     = false;
-
-      function onReady() {
-        if (videoReady) return;
-        videoReady = true;
-        heroVideo.pause();
-        scrubVideo(); // sync to current scroll on load
-        if (!rafId) rafId = requestAnimationFrame(lerpLoop);
-      }
-
-      heroVideo.addEventListener('loadedmetadata', onReady);
-      heroVideo.addEventListener('canplay', onReady);
-      heroVideo.addEventListener('canplaythrough', onReady);
-
-      // Force load in Chrome
-      heroVideo.load();
-
-      // Lerp loop — runs every frame, eases currentTime toward targetTime
-      function lerpLoop() {
-        rafId = requestAnimationFrame(lerpLoop);
-        if (!videoReady || seeking) return;
-        const diff = targetTime - currentTime;
-        if (Math.abs(diff) < 0.005) return;
-        currentTime += diff * 0.1;
-        seeking = true;
-        heroVideo.currentTime = currentTime;
-        heroVideo.addEventListener('seeked', () => { seeking = false; }, { once: true });
-      }
-
-      // Cache hero geometry — avoids getBoundingClientRect on every scroll tick
-      let _svhTop = 0, _svhScrollable = 1;
-      function cacheSvhGeometry() {
-        _svhTop = svhSection.getBoundingClientRect().top + window.scrollY;
-        _svhScrollable = Math.max(1, svhSection.offsetHeight - window.innerHeight);
-      }
-      cacheSvhGeometry();
-      window.addEventListener('resize', cacheSvhGeometry, { passive: true });
-
-      function scrubVideo() {
-        const progress = Math.max(0, Math.min(1, (window.scrollY - _svhTop) / _svhScrollable));
-
-        if (videoReady && heroVideo.duration) {
-          targetTime = progress * heroVideo.duration;
-        }
-
-        // Progress bar — scaleX is GPU-composited, avoids layout reflow
-        if (svhProgressBar) {
-          svhProgressBar.style.transform = 'scaleX(' + progress + ')';
-        }
-
-        // Scroll hint visibility
-        if (svhScrollHint) {
-          svhScrollHint.classList.toggle('hidden', progress >= 1);
-        }
-
-        // Scroll hint label swap at 50%
-        if (svhLabelText) {
-          const newPhase = progress >= 0.5 ? 1 : 0;
-          if (newPhase !== svhLabelPhase) {
-            svhLabelPhase = newPhase;
-            const nextText = newPhase === 1 ? 'Keep scrolling' : 'Scroll to explore';
-            svhLabelText.classList.remove('roll-in');
-            svhLabelText.classList.add('roll-out');
-            setTimeout(function () {
-              svhLabelText.textContent = nextText;
-              svhLabelText.classList.remove('roll-out');
-              svhLabelText.classList.add('roll-in');
-            }, 300);
-          }
-        }
-
-        // Headline second line — scroll-ticker swap at each threshold
-        if (svhTitleSwap && !svhTitleSwap._animating) {
-          let titleIndex = 0;
-          for (let i = TITLE_STAGES.length - 1; i >= 0; i--) {
-            if (progress >= TITLE_STAGES[i].at) { titleIndex = i; break; }
-          }
-          if (titleIndex !== lastTitleIndex) {
-            lastTitleIndex = titleIndex;
-            svhTitleSwap._animating = true;
-            // Exit: slide upward out
-            svhTitleSwap.style.transition = 'transform 0.25s ease, opacity 0.25s ease';
-            svhTitleSwap.style.transform = 'translateY(-28px)';
-            svhTitleSwap.style.opacity = '0';
-            setTimeout(() => {
-              // Instantly reposition below, swap text
-              svhTitleSwap.style.transition = 'none';
-              svhTitleSwap.textContent = TITLE_STAGES[titleIndex].text;
-              svhTitleSwap.style.transform = 'translateY(28px)';
-              requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                  // Enter: slide up into position
-                  svhTitleSwap.style.transition = 'transform 0.35s ease, opacity 0.35s ease';
-                  svhTitleSwap.style.transform = 'translateY(0)';
-                  svhTitleSwap.style.opacity = '1';
-                  setTimeout(() => { svhTitleSwap._animating = false; }, 350);
-                });
-              });
-            }, 260);
-          }
-        }
-
-        // Live status badge — swap label at each threshold
-        if (svhStatusText) {
-          let stageIndex = 0;
-          for (let i = STATUS_STAGES.length - 1; i >= 0; i--) {
-            if (progress >= STATUS_STAGES[i].at) { stageIndex = i; break; }
-          }
-          if (stageIndex !== lastStageIndex) {
-            lastStageIndex = stageIndex;
-            const stage = STATUS_STAGES[stageIndex];
-            svhStatusText.textContent = stage.label;
-            // Animate the swap
-            svhStatusText.style.opacity = '0';
-            svhStatusText.style.transform = 'translateY(6px)';
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                svhStatusText.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-                svhStatusText.style.opacity = '1';
-                svhStatusText.style.transform = 'translateY(0)';
-              });
-            });
-            // Dot color
-            const dot = svhStatusText.previousElementSibling;
-            if (dot) dot.style.background = stage.dotColor;
-          }
-        }
-      }
-
-      window.addEventListener('scroll', scrubVideo, { passive: true });
-      scrubVideo();
-    }
   }
 
   // ---- MOBILE MENU ----
@@ -453,7 +266,7 @@
 
     if (svhSection) {
       function onHeroScroll() {
-        if (window.scrollY >= svhSection.offsetHeight - window.innerHeight) {
+        if (window.scrollY >= Math.max(svhSection.offsetHeight * 0.5, svhSection.offsetHeight - window.innerHeight)) {
           heroDone = true;
           maybeReveal();
           window.removeEventListener('scroll', onHeroScroll);

@@ -99,9 +99,6 @@ body.js-loading .svh__actions {
   opacity: 0;
   transform: translateY(22px);
 }
-body.js-loading .svh__scroll-hint {
-  opacity: 0;
-}
 
 /* Pre-hide all scroll-animated elements to prevent flicker before GSAP sets opacity:0 */
 .gsap-reveal,
@@ -122,7 +119,6 @@ body.js-loading .svh__scroll-hint {
   body.js-loading .svh__title-line,
   body.js-loading .svh__sub,
   body.js-loading .svh__actions,
-  body.js-loading .svh__scroll-hint,
   .gsap-reveal,
   .gsap-reveal-left,
   .gsap-reveal-right,
@@ -774,115 +770,90 @@ body.js-loading .svh__scroll-hint {
 }
 
 /* ============================================================
-   SCROLL VIDEO HERO (SVH)
-   Full-bleed cinematic scroll-scrub.
-   White BG. Video fills the viewport. Overlay at bottom-left.
-   Scroll distance = 300vh → truck goes from full → empty.
+   HOME HERO — worker cursor stage, full screen
    ============================================================ */
 
 .svh {
-  height: 300vh;         /* scroll runway — tune up/down to change speed */
-  background: #ffffff;
+  --hero-bg: #0A1120;
   position: relative;
-}
-
-/* Sticky frame — FULL-BLEED video with the text overlaid on the left */
-.svh__sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  width: 100%;
-  background: #ffffff !important;
+  height: auto;
+  min-height: 100svh;
+  background: var(--hero-bg);
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding-top: 80px; /* clear fixed nav */
+  padding: calc(76px + clamp(24px, 4vh, 48px)) 0 clamp(32px, 5vh, 56px);
 }
 
-/* Left-to-right white scrim — keeps the truck reading on the right while the
-   text stays legible on the left, fading fluidly into the scene (no hard edge) */
-.svh__sticky::before {
-  content: '';
+/* Stage starts below the nav with headroom and is anchored to the top: cropping only ever happens at the bottom (box/hands), never the head */
+.svh__stage {
   position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    100deg,
-    rgba(255,255,255,0.95) 0%,
-    rgba(255,255,255,0.88) 26%,
-    rgba(255,255,255,0.55) 44%,
-    rgba(255,255,255,0.12) 60%,
-    rgba(255,255,255,0)   72%
-  );
-}
-
-/* Subtle bottom fade into the page */
-.svh__sticky::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
+  top: calc(76px + 2.5vh);
   right: 0;
-  height: 120px;
-  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.85));
-  pointer-events: none;
+  bottom: 0;
+  width: 62%;
   z-index: 1;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 14px);
+          mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, transparent, #000 14px);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
 }
 
-/* ---- Full-bleed background video (truck anchored to the right) ---- */
-.svh__video {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+.svh__stage video,
+.svh__stage img {
   width: 100%;
   height: 100%;
-  max-height: none;
   object-fit: cover;
-  object-position: 80% center;
-  padding: 0;
-  animation: svhVideoIn 1.2s ease both;
-  filter: none;
+  object-position: 100% 0;
+  display: block;
 }
 
-@keyframes svhVideoIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+.svh__stage img {
+  display: none;
 }
 
-/* ---- Text overlay (left), sized so it never crowds the truck ---- */
-.svh__overlay {
-  position: relative;
+.svh__spot {
+  position: absolute;
   z-index: 3;
-  max-width: clamp(340px, 44vw, 640px);
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(circle, rgba(255,255,255,0.2), rgba(255,255,255,0) 65%);
+  filter: blur(30px);
+  mix-blend-mode: screen;
+}
+
+.svh.in .svh__spot { opacity: 1; }
+@media (hover: none) { .svh__spot { display: none; } }
+
+/* ---- Hero copy (left) ---- */
+.svh__copy {
+  position: relative;
+  z-index: 2;
+  max-width: clamp(340px, 46vw, 660px);
   padding: 0 32px 0 clamp(24px, 6vw, 88px);
 }
 
-/* Narrower desktop / tablet: shrink the text column, push the truck further
-   right, and strengthen the scrim so the headline never overlaps the truck */
 @media (max-width: 1080px) and (min-width: 769px) {
-  .svh__overlay { max-width: clamp(300px, 52vw, 480px); }
-  .svh__video   { object-position: 88% center; }
-  .svh__sticky::before {
-    background: linear-gradient(
-      100deg,
-      rgba(255,255,255,0.97) 0%,
-      rgba(255,255,255,0.9)  42%,
-      rgba(255,255,255,0.4)  64%,
-      rgba(255,255,255,0)    82%
-    );
-  }
+  .svh__copy { max-width: clamp(300px, 56vw, 580px); }
+  .svh .svh__sub { max-width: 40ch; } /* keeps the sub-copy off the box */
 }
 
-/* Live status pill — "Loaded & Ready" → "En Route" → "Delivered" */
+/* Live status pill — "Loaded & Ready" */
 .svh__status {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.06);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(18,41,74,0.12);
+  border: 1px solid rgba(255,255,255,0.14);
   border-radius: 100px;
   padding: 9px 22px 9px 14px;
   margin-bottom: 20px;
@@ -908,7 +879,7 @@ body.js-loading .svh__scroll-hint {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--navy);
+  color: var(--cloud);
 }
 
 /* Headline */
@@ -919,13 +890,13 @@ body.js-loading .svh__scroll-hint {
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--navy);
+  color: #fff;
   margin-bottom: 20px;
 }
 
 .svh__title em {
   font-style: normal;
-  color: var(--teal);
+  color: var(--teal-lt);
 }
 
 /* Each line animates in on load */
@@ -944,7 +915,7 @@ body.js-loading .svh__scroll-hint {
 
 .svh__sub {
   font-size: 1rem;
-  color: #4B5D73;
+  color: rgba(232,237,245,0.78);
   line-height: 1.65;
   margin-bottom: 28px;
   animation: svhLineIn 0.8s 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -983,7 +954,7 @@ body.js-loading .svh__scroll-hint {
   font-size: 1.75rem;
   font-weight: 400;
   letter-spacing: 0.04em;
-  color: #000;
+  color: #fff;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -994,7 +965,7 @@ body.js-loading .svh__scroll-hint {
   font-weight: 400;
   letter-spacing: normal;
   text-transform: none;
-  color: #4B5D73;
+  color: rgba(232,237,245,0.7);
   white-space: nowrap;
 }
 
@@ -1019,225 +990,68 @@ body.js-loading .svh__scroll-hint {
   transform: translateY(-2px);
 }
 
-/* ---- Scroll hint — centered at bottom of hero ---- */
-.svh__scroll-hint {
-  position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.svh__scroll-hint.hidden {
-  opacity: 0 !important;
-  pointer-events: none;
-  transition: opacity 0.4s ease;
-}
-
-.svh__scroll-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: rgba(10, 14, 26, 0.6);
-  white-space: nowrap;
-  overflow: hidden;
-  height: 1.2em;
-  display: flex;
-  align-items: center;
-}
-
-.svh__scroll-label-text {
-  display: block;
-  transition: none;
-}
-
-.svh__scroll-label-text.roll-out {
-  animation: svhRollOut 0.3s ease-in forwards;
-}
-
-.svh__scroll-label-text.roll-in {
-  animation: svhRollIn 0.35s ease-out forwards;
-}
-
-@keyframes svhRollOut {
-  0%   { transform: translateY(0);    opacity: 1; }
-  100% { transform: translateY(-120%); opacity: 0; }
-}
-
-@keyframes svhRollIn {
-  0%   { transform: translateY(120%); opacity: 0; }
-  100% { transform: translateY(0);    opacity: 1; }
-}
-
-.svh__scroll-line {
-  width: 1px;
-  height: 28px;
-  background: linear-gradient(to bottom, rgba(10,14,26,0.3), transparent);
-}
-
-.svh__mouse-icon {
-  width: 22px;
-  height: 35px;
-  color: rgba(10, 14, 26, 0.6);
-  margin-top: -4px;
-}
-
-.svh__mouse-wheel {
-  animation: svhMouseWheel 1.6s ease-in-out infinite;
-  transform-origin: center;
-}
-
-@keyframes svhMouseWheel {
-  0%   { transform: translateY(0);   opacity: 1; }
-  55%  { transform: translateY(8px); opacity: 0; }
-  56%  { transform: translateY(0);   opacity: 0; }
-  100% { transform: translateY(0);   opacity: 1; }
-}
-
-/* ---- Gold progress bar — bottom edge ---- */
-.svh__progress {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: rgba(18,41,74,0.07);
-  z-index: 4;
-}
-
-.svh__progress-bar {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, var(--teal), var(--gold));
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.05s linear;
-  will-change: transform;
-}
-
 /* ---- Reduced motion ---- */
 @media (prefers-reduced-motion: reduce) {
-  .svh__video,
   .svh__title-line,
   .svh__sub,
   .svh__actions,
-  .svh__mouse-wheel { animation: none; }
+  .svh__stats { animation: none; }
+  .svh__stage video { display: none; }
+  .svh__stage img { display: block; }
+  .svh__spot { display: none; }
 }
 
-/* ---- Mobile: cinematic truck hero — phones only ---- */
+/* ---- Mobile: worker hero sandwich — phones only ---- */
 @media (max-width: 768px) {
-
-  /* No scroll runway on mobile — hero is a single screen, video loops */
-  .svh { height: auto; min-height: 100svh; }
-
-  /* Flex column: overlay-top → video → overlay-bottom */
-  .svh__sticky {
-    position: relative;
-    display: flex;
-    flex-direction: column;
+  .svh {
+    display: grid;
+    grid-template-areas: "top" "stage" "bottom";
+    align-content: start;
     height: auto;
     min-height: 100svh;
-    /* Clear fixed nav (84px) + any iOS safe-area top (notch/dynamic island) */
-    padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
-    /* Clear iOS home bar */
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
-    align-items: stretch;
-    gap: 0;
-    overflow: hidden;
+    padding: calc(env(safe-area-inset-top, 0px) + 92px) 0 calc(env(safe-area-inset-bottom, 0px) + 24px);
   }
 
-  /* Kill desktop bottom vignette — it creates blank space on mobile */
-  .svh__sticky::after { display: none; }
-
-  /* Warm ambient glow — centred on the middle where the truck lives */
-  .svh__sticky::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      ellipse 85% 50% at 50% 55%,
-      rgba(240,168,32,0.07) 0%,
-      rgba(34,160,146,0.045) 45%,
-      transparent 72%
-    );
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  /* Dissolve overlay box so children join the flex stack directly */
-  .svh__overlay {
+  .svh__copy {
     display: contents;
   }
 
-  /* TOP: status + headline — centered above the truck */
-  .svh__overlay-top {
-    order: 1;
+  .svh__top {
+    grid-area: top;
+    padding: 0 20px;
     position: relative;
-    z-index: 3;
-    padding: 16px 24px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
+    z-index: 2;
   }
 
-  /* Gold-to-teal gradient rule — sits below the heading, above the truck */
-  .svh__overlay-top::after {
-    content: '';
-    display: block;
-    height: 2px;
-    margin: 16px 0 0;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      var(--gold) 25%,
-      var(--teal) 75%,
-      transparent 100%
-    );
-    opacity: 0.5;
-    border-radius: 1px;
+  .svh__bottom {
+    grid-area: bottom;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
   }
 
-  /* Truck video — looping animation sandwiched between heading and sub */
-  .svh__video {
-    order: 2;
+  .svh__stage {
+    grid-area: stage;
     position: relative;
-    z-index: 1;
+    top: auto;
     width: 100%;
-    flex: 1 1 auto;
-    max-height: 38vh;
-    height: auto;
-    padding: 4px 10px;
-    object-fit: contain;
-    filter:
-      drop-shadow(0 20px 40px rgba(18,41,74,0.18))
-      drop-shadow(0 6px 18px rgba(18,41,74,0.10));
-    transform: translateZ(0);
+    height: clamp(240px, 36svh, 340px);
+    margin: -8px 0 4px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 84%, transparent);
+            mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 84%, transparent);
+    -webkit-mask-composite: source-over;
+            mask-composite: add;
   }
 
-  /* BOTTOM: subtitle + CTAs — centered below the truck */
-  .svh__overlay-bottom {
-    order: 3;
-    position: relative;
-    z-index: 3;
-    padding: 0 24px 0;
-    text-align: center;
+  .svh__stage video,
+  .svh__stage img {
+    object-position: 80% 0;
   }
 
-  /* Status badge — compact */
   .svh__status {
     margin-bottom: 10px;
   }
 
-  /* Headline — tight, bold, mobile-scaled */
   .svh__title {
     font-size: clamp(2.1rem, 9.5vw, 3rem);
     line-height: 0.93;
@@ -1245,19 +1059,16 @@ body.js-loading .svh__scroll-hint {
     margin-bottom: 0;
   }
 
-  /* Subtitle — visible and prominent on mobile: larger, medium-weight, darker,
-     centered on the white fade so it reads clearly over the truck. */
   .svh__sub {
     display: block !important;
     font-size: 1rem;
     font-weight: 500;
     line-height: 1.55;
-    color: #2E3F54;
+    color: rgba(232,237,245,0.78);
     max-width: 32rem;
     margin: 0 auto 18px;
   }
 
-  /* Full-width stacked CTAs — proper mobile touch targets */
   .svh__actions {
     flex-direction: column;
     gap: 10px;
@@ -1271,15 +1082,6 @@ body.js-loading .svh__scroll-hint {
     font-size: 0.9rem;
   }
 
-  /* Scroll-down indicator — hidden on mobile */
-  .svh__scroll-hint {
-    display: none !important;
-  }
-
-  /* Keep progress bar hidden */
-  .svh__progress { display: none; }
-
-  /* Stats: wrap to 2×2 on mobile */
   .svh__stats {
     flex-wrap: wrap;
     gap: 16px 0;
@@ -1292,121 +1094,6 @@ body.js-loading .svh__scroll-hint {
   .svh__stat-num { font-size: 1.4rem; }
   .svh__stat-label { font-size: 0.65rem; }
   .svh__stat-divider { height: 28px; }
-
-  /* ---- Mobile full-bleed: looping video as background, text over a vertical
-     white scrim (truck shows through the middle, headline top, CTAs bottom) ---- */
-  .svh__sticky { justify-content: space-between; }
-  .svh__sticky::before {
-    background: linear-gradient(
-      to bottom,
-      rgba(255,255,255,0.96) 0%,
-      rgba(255,255,255,0.62) 19%,
-      rgba(255,255,255,0.08) 37%,
-      rgba(255,255,255,0.08) 52%,
-      rgba(255,255,255,0.72) 78%,
-      rgba(255,255,255,0.98) 100%
-    );
-    z-index: 1;
-  }
-  .svh__video {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    max-height: none;
-    flex: none;
-    object-fit: cover;
-    object-position: 80% center;
-    padding: 0;
-    filter: none;
-  }
-  /* White fade behind the bottom block so the subtitle + stats stay readable
-     over the truck (buttons already have solid fills) */
-  /* Dark fade behind the bottom block so the WHITE subtitle + stats read clearly */
-  .svh__overlay-bottom {
-    background: linear-gradient(
-      to bottom,
-      rgba(10,14,26,0)    0%,
-      rgba(10,14,26,0.45) 30%,
-      rgba(10,14,26,0.82) 100%
-    );
-    padding-top: 40px;
-  }
-  .svh__sub { color: #ffffff; text-shadow: 0 1px 8px rgba(0,0,0,0.45); }
-  .svh__stat-num { color: #ffffff; }
-  .svh__stat-label { color: rgba(255,255,255,0.85); }
-  .svh__stat-divider { background: rgba(255,255,255,0.22); }
-
-  /* ---- Full-screen immersive truck that SCROLL-SCRUBS on mobile too:
-     a scroll runway + sticky frame; light top wash for the navy headline,
-     no glow (headline sits over the bright truck/sky). Video AUTO-LOOPS on
-     mobile (scroll-scrubbing video is too janky on phones), so the hero is a
-     single immersive screen and the page scrolls normally. */
-  .svh { min-height: 100dvh; height: auto; }
-  .svh__sticky {
-    position: relative;
-    min-height: 100dvh;
-  }
-  .svh__sticky::before {
-    background: linear-gradient(
-      to bottom,
-      rgba(255,255,255,0.55) 0%,
-      rgba(255,255,255,0.12) 16%,
-      rgba(255,255,255,0)    34%,
-      rgba(255,255,255,0)    56%,
-      rgba(10,14,26,0.35)    80%,
-      rgba(10,14,26,0.95)    100%
-    );
-  }
-  .svh__status { box-shadow: 0 6px 22px rgba(18,41,74,0.14); }
-
-  /* ===== Directed hero refinement: left-aligned editorial block, stronger
-     dark overlay, cohesive spacing, stats clear of the browser/safe-area ===== */
-  .svh__sticky {
-    justify-content: flex-end;          /* anchor the text block low, not dead-centre */
-    gap: 0;
-    padding-left: 22px;
-    padding-right: 22px;
-    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 26px);
-  }
-  /* Stronger bottom-weighted + left dark overlay = proper readable zone */
-  .svh__sticky::before {
-    background:
-      linear-gradient(to top, rgba(8,12,22,0.95) 0%, rgba(8,12,22,0.80) 24%, rgba(8,12,22,0.32) 52%, rgba(8,12,22,0.08) 100%),
-      linear-gradient(105deg, rgba(8,12,22,0.58) 0%, rgba(8,12,22,0.14) 55%, transparent 100%);
-  }
-  /* Left-align the whole content column */
-  .svh__overlay-top,
-  .svh__overlay-bottom {
-    text-align: left;
-    align-items: flex-start;
-    padding-left: 0;
-    padding-right: 0;
-  }
-  .svh__overlay-top::after { display: none; }   /* drop the centred gradient rule */
-  .svh__overlay-bottom { background: none; padding-top: 0; }
-  .svh__status { margin-bottom: 16px; }
-  .svh__title {
-    font-size: clamp(2.4rem, 12vw, 3.6rem);
-    line-height: 0.98;
-    letter-spacing: 0.01em;
-    text-align: left;
-    margin-bottom: 16px;
-  }
-  .svh__sub {
-    text-align: left;
-    color: #fff;
-    max-width: 32ch;
-    margin: 0 0 24px;
-  }
-  .svh__actions { align-items: stretch; gap: 12px; }
-  .svh__stats {
-    justify-content: flex-start;
-    margin-top: 28px;
-    padding-top: 20px;
-  }
-  .svh__stat { text-align: left; align-items: flex-start; }
 }
 
 /* ---- Mobile scroll performance ----
@@ -2846,7 +2533,6 @@ body.js-loading .svh__scroll-hint {
 }
 
 /* Sections inside gradient-band are transparent */
-.savings-callout,
 .testimonials-section,
 .gradient-band .erp-section,
 .gradient-band .routes-section,
@@ -2865,8 +2551,69 @@ body.js-loading .svh__scroll-hint {
 .gradient-band .careers-strip::before,
 .gradient-band .blog-slider-section::before { display: none; }
 
-.savings-callout {
-  padding: 60px 0;
+/* ================= NETWORK RATES + QUOTE DESK (white) ================= */
+.savings-callout.nr {
+  background: #fff;
+  color: #111;
+  position: relative;
+  overflow-x: clip;
+  margin: 0;
+  padding-block: clamp(80px, 9vw, 136px) clamp(88px, 10vw, 152px);
+}
+
+.nr__wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.nr__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4.15fr) minmax(0, 7.85fr);
+  gap: clamp(24px, 3.2vw, 44px);
+  align-items: center;
+}
+
+.nr__title {
+  font-family: var(--font-head);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 0.85rem + 2.25vw, 3.2rem);
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  color: #111;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.nr__title span {
+  color: var(--teal);
+}
+
+.nr__body {
+  color: #333;
+  line-height: 1.68;
+  max-width: 39ch;
+  margin: 20px 0 28px;
+  font-size: 1.03125rem;
+}
+
+@media (max-width: 1180px) and (min-width: 1024px) {
+  .nr__grid {
+    grid-template-columns: minmax(0, 3.85fr) minmax(0, 8.15fr);
+    gap: 24px;
+  }
+}
+
+/* Below 1024 the panel would truncate its labels beside the copy, so it stacks under it */
+@media (max-width: 1023px) {
+  .nr__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .nr__body {
+    max-width: 52ch;
+  }
 }
 
 /* Standards and coverage sections inside band */
@@ -6502,20 +6249,6 @@ body.js-loading .svh__scroll-hint {
   .gsap-reveal-left { transform: none !important; opacity: 1 !important; }
   .gsap-reveal { transform: none !important; opacity: 1 !important; }
   .gsap-scale { transform: none !important; opacity: 1 !important; }
-
-  /* ---- Save More. Ship Smarter. — center everything on mobile ---- */
-  .savings-callout .container > div {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 24px;
-  }
-  .savings-callout .container > div > div {
-    max-width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
 }
 
 /* ==========================================================
@@ -9678,7 +9411,6 @@ body.js-loading .svh__scroll-hint {
 /* ---- Responsive ---- */
 @media (max-width: 980px) {
   .erp-section { min-height: 0; padding: 0 0 90px; }
-  .savings-callout { padding: 60px 0 24px; }
   .erp-media {
     position: relative;
     width: 100%;
@@ -9707,7 +9439,6 @@ body.js-loading .svh__scroll-hint {
 }
 @media (max-width: 640px) {
   .erp-section { padding: 0 0 70px; }
-  .savings-callout { padding: 48px 0 20px; }
   .erp-media { height: 260px; margin-bottom: 32px; }
   .erp-feature { padding: 14px; }
   .erp-feature__icon { width: 34px; height: 34px; }
@@ -9751,13 +9482,13 @@ body.js-loading .svh__scroll-hint {
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
-  color: var(--navy);
+  color: #fff;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: rgba(18,41,74,0.3);
+  text-decoration-color: rgba(255,255,255,0.45);
   transition: color var(--transition), text-decoration-color var(--transition);
 }
-.svh__link:hover { color: var(--teal); text-decoration-color: currentColor; }
+.svh__link:hover { color: var(--teal-lt); text-decoration-color: currentColor; }
 @media (max-width: 768px) {
   .svh__actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 8px; width: 100%; }
   .svh__actions .btn {
@@ -9772,7 +9503,6 @@ body.js-loading .svh__scroll-hint {
   .svh__actions .btn svg { width: 15px; height: 15px; flex: none; }
   .svh__link { flex: 0 0 100%; justify-content: flex-start; padding: 0; color: #fff; text-decoration-color: rgba(255,255,255,0.45); }
   .svh__link:hover { color: var(--teal-lt); }
-  .svh__sticky { padding-left: var(--kl-gutter); padding-right: var(--kl-gutter); }
 }
 
 /* ---- 3. Floating layers: one bottom layer at a time ----
@@ -9809,17 +9539,10 @@ body.js-loading .svh__scroll-hint {
 }
 /* Keep the hero stats clear of the compact banner (phone: stats sit just below it) */
 @media (max-width: 768px) {
-  .svh__sticky { padding-top: 72px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 160px); }
   .svh__status { margin-bottom: 12px; }
   .svh__title { margin-bottom: 12px; }
   .svh__sub { margin-bottom: 18px; }
   .svh__stats { margin-top: 20px; padding-top: 14px; }
-}
-/* (desktop) */
-@media (min-width: 769px) {
-  .svh__sticky { padding-bottom: 72px; }
-  /* nudge the scroll hint right so it clears the 4th hero stat label */
-  .svh__scroll-hint { left: 58%; }
 }
 /* Scroll dots: never sit over content on narrow or short windows */
 @media (max-width: 1100px), (max-height: 760px) { .hp-rail { display: none; } }
@@ -9836,13 +9559,12 @@ body.js-loading .svh__scroll-hint {
   padding-top: var(--kl-sec-y);
   padding-bottom: var(--kl-sec-y);
 }
-.savings-callout { padding-top: var(--kl-strip-y); padding-bottom: var(--kl-strip-y); }
 body .faq-strip, .careers-strip:not(.pn-home) { padding-top: var(--kl-strip-y); padding-bottom: var(--kl-strip-y); }
 @media (min-width: 769px) {
   #live-visibility { padding-top: var(--kl-sec-y); padding-bottom: var(--kl-sec-y); }
 }
 /* Light full-bleed bands get breathing room so they never butt into dark sections */
-.savings-callout, .faq-strip, .gradient-band .coverage-section {
+.faq-strip, .gradient-band .coverage-section {
   margin-top: var(--kl-gap);
   margin-bottom: var(--kl-gap);
 }
@@ -9950,9 +9672,7 @@ body .faq-strip, .careers-strip:not(.pn-home) { padding-top: var(--kl-strip-y); 
   .nav__mobile, .nav__mobile.open { clip-path: none; }
 }
 
-/* ===== PHONE HOME HERO (owner pick 2026-11-19, Option B "photo card"):
-   solid dark background, headline first, the truck video in a rounded card,
-   then copy, gold quote button + outline appointment button, stats in one row. ===== */
+/* ===== PHONE HOME HERO: worker sandwich layout ===== */
 @media (max-width: 768px) {
   .svh__stat-label { white-space: normal; }
   .svh__stat-num { font-variant-numeric: tabular-nums; }
@@ -9961,23 +9681,12 @@ body .faq-strip, .careers-strip:not(.pn-home) { padding-top: var(--kl-strip-y); 
   html.kl-in-hero .office-banner.collapsed { opacity: 0; transform: translateX(-16px); pointer-events: none; }
 }
 @media (max-width: 768px) {
-  .svh__sticky { background: #080d18 !important; justify-content: flex-start; padding-top: 96px; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 28px); }
-  .svh__sticky::before { display: none; }
-  .svh__overlay-top { order: 1; }
   .svh__status { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; padding: 7px 14px 7px 11px; margin-bottom: 14px; }
   .svh__status-dot { width: 8px; height: 8px; }
   .svh__status-text { color: #fff; font-size: 0.72rem; letter-spacing: 0.14em; }
   .svh__title { color: #fff; font-size: clamp(2.6rem, 13vw, 3.4rem); line-height: 0.95; margin-bottom: 0; }
   .svh__title em { color: var(--teal-lt); }  /* brand teal (owner 2026-11-20), was mint #7fe0d4 */
-  .svh__video {
-    order: 2; position: relative; inset: auto; z-index: 1; flex: none;
-    width: 100%; height: auto; max-height: none; aspect-ratio: 16 / 10;
-    object-fit: cover; object-position: 70% 60%;
-    margin: 18px 0 20px; border-radius: 22px; outline: 1px solid rgba(255,255,255,0.08); outline-offset: -1px;
-    animation: hbCard 0.9s cubic-bezier(0.32,0.72,0,1) 0.25s backwards;
-  }
-  .svh__overlay-bottom { order: 3; }
-  .svh__sub { color: rgba(255,255,255,0.78); font-size: 0.98rem; font-weight: 400; line-height: 1.55; text-shadow: none; margin-bottom: 18px; }
+  .svh__sub { color: rgba(255,255,255,0.78); font-size: 0.98rem; font-weight: 400; line-height: 1.55; text-shadow: none; margin-bottom: 18px; text-align: left; }
   .svh__actions { gap: 10px; }
   .svh__actions .btn { min-height: 50px; border-radius: 999px; font-size: 0.86rem; transition: transform .16s cubic-bezier(0.23,1,0.32,1); }
   .svh__actions .btn:active { transform: scale(0.97); }
@@ -9986,12 +9695,10 @@ body .faq-strip, .careers-strip:not(.pn-home) { padding-top: var(--kl-strip-y); 
   .svh__link { display: none; }
   .svh__stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); }
   .svh__stat-divider { display: none; }
-  .svh__stat, .svh__stat:first-child { padding: 0 6px 0 0; gap: 4px; }
+  .svh__stat, .svh__stat:first-child { padding: 0 6px 0 0; gap: 4px; text-align: left; align-items: flex-start; }
   .svh__stat-num { font-size: 1.3rem; }
   .svh__stat-label { font-size: 0.62rem; line-height: 1.3; color: rgba(255,255,255,0.62); }
 }
-@keyframes hbCard { from { opacity: 0; transform: scale(0.97); clip-path: inset(6% 4% round 22px); } to { opacity: 1; transform: none; clip-path: inset(0 round 22px); } }
-@media (max-width: 768px) and (prefers-reduced-motion: reduce) { .svh__video { animation: none; } }
 
 
 /* ============================================================
@@ -10142,10 +9849,6 @@ body .cv-section__dots { display: none !important; }
   body:has(#svh) .svh__stat:first-child { padding-left: 0; }
   body:has(#svh) .svh__stat-num {
     font-size: clamp(1.25rem, calc(0.29px + 1.928vw), 1.75rem);
-  }
-  /* Keep scroll hint clear of the 4th stat at 1025-1399px; exact 58% at >= 1440px */
-  body:has(#svh) .svh__scroll-hint {
-    left: clamp(58%, 835px, calc(100% - 110px));
   }
 
   body:has(#svh) .trust-bar__inner {

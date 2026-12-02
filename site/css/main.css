@@ -10135,3 +10135,8 @@ body .cv-section__dots { display: none !important; }
     transition: none !important;
   }
 }
+
+/* Routes -> testimonials: two dark sections stacked gave a 240 px empty gap (owner 2026-12-01: "huge ghap here for no reason") */
+/* ID selectors + !important: the #21 section-scale rule above sets every section's padding with !important */
+body #routes.routes-section { padding-bottom: clamp(40px, 4.5vw, 64px) !important; }
+body #home-testimonials.testimonials-section { padding-top: clamp(40px, 4.5vw, 64px) !important; }

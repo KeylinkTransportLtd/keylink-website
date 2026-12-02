@@ -66,10 +66,10 @@
     .nav__links a{display:inline-flex;align-items:center;padding:8px 13px;border-radius:8px;font-size:.88rem;font-weight:500;color:rgba(232,237,245,0.75);text-decoration:none;white-space:nowrap}
     .svh{position:relative;min-height:100svh;background:#0A1120;overflow:hidden;display:flex;align-items:center;padding:calc(76px + clamp(24px,4vh,48px)) 0 clamp(32px,5vh,56px)}
   </style>
-  <link rel="stylesheet" href="css/main.css?v=69">
+  <link rel="stylesheet" href="css/main.css?v=70">
   <link rel="stylesheet" href="css/home-mobile.css?v=7">
   <link rel="stylesheet" href="css/quote-desk.css?v=1">
-  <noscript><link rel="stylesheet" href="css/main.css?v=69"></noscript>
+  <noscript><link rel="stylesheet" href="css/main.css?v=70"></noscript>
   <style>
     /* ================================================================
        HOME PAGE PROGRESS RAIL
@@ -716,8 +716,14 @@
       </div>
     </div>
     <div class="svh__stage">
-      <video id="heroWorker" src="assets/worker-turn.mp4" poster="assets/worker-turn-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
-      <img src="assets/worker-turn-poster.jpg" alt="Keylink worker holding a Keylink box" fetchpriority="high">
+      <video id="heroWorker" muted playsinline preload="auto" aria-hidden="true">
+        <source media="(max-width: 768px)" src="assets/worker-phone.mp4" type="video/mp4">
+        <source src="assets/worker-turn-v2.mp4" type="video/mp4">
+      </video>
+      <picture style="display:contents">
+        <source media="(max-width: 768px)" srcset="assets/worker-phone-poster.jpg">
+        <img src="assets/worker-turn-v2-poster.jpg" alt="Keylink worker holding a Keylink box" fetchpriority="high">
+      </picture>
     </div>
   </section>
 
@@ -2726,7 +2732,7 @@
   <script src="js/home-mobile.js?v=3" defer></script>
   <script src="js/svc-selector.js" defer></script>
   <script src="js/specializations.js" defer></script>
-  <script src="js/worker-hero.js?v=2" defer></script>
+  <script src="js/worker-hero.js?v=3" defer></script>
   <script src="js/quote-desk.js" defer></script>
 </body>
 </html>

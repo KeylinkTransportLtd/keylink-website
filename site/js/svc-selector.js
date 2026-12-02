@@ -1,11 +1,8 @@
 /* ============================================================
    Home Services Selector (>= 769px; Layout C)
    - In-view reveal, tab switching, roving tabindex, inert panels
-   - Auto-advance every 2.5s via CSS progress line. Hover does not pause it.
-     A click or arrow key on a tab selects it and stops auto-advance for good
-     (progress line hidden, no restart). Until then it pauses only while a tab
-     has keyboard focus (:focus-visible), the section is off screen, or the
-     browser tab is hidden. Off entirely under prefers-reduced-motion.
+   - Auto-advance every 2.5s via CSS progress bar, paused on hover/focus/
+     off-screen/hidden tab, stopped permanently after manual interaction
    - Syncs aria-hidden + inert between desktop selector and mobile cards
    ============================================================ */
 (function () {
@@ -96,6 +93,7 @@
 
   var auto = {
     stopped: reduced,
+    hover: false,
     focus: false,
     inView: false,
     hidden: document.hidden,
@@ -107,7 +105,7 @@
       list.removeAttribute('data-auto');
       return;
     }
-    var paused = auto.focus || !auto.inView || auto.hidden;
+    var paused = auto.hover || auto.focus || !auto.inView || auto.hidden;
     list.setAttribute('data-auto', paused ? 'paused' : 'on');
   }
 
@@ -179,11 +177,21 @@
   });
 
   if (!reduced) {
-    /* Pause only for keyboard focus, not after a mouse click */
+    if (window.matchMedia('(hover: hover)').matches) {
+      sec.addEventListener('pointerenter', function () {
+        auto.hover = true;
+        applyAuto();
+      });
+      sec.addEventListener('pointerleave', function () {
+        auto.hover = false;
+        applyAuto();
+      });
+    }
     sec.addEventListener('focusin', function (e) {
-      var t = e.target;
-      auto.focus = !!(t && t.closest('[role="tab"],[role="tabpanel"]') && t.matches(':focus-visible'));
-      applyAuto();
+      if (e.target && e.target.closest('[role="tab"],[role="tabpanel"]')) {
+        auto.focus = true;
+        applyAuto();
+      }
     });
     sec.addEventListener('focusout', function (e) {
       if (!e.relatedTarget || !e.relatedTarget.closest('[role="tab"],[role="tabpanel"]')) {

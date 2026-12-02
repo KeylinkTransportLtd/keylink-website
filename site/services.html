@@ -32,7 +32,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/main.css?v=64">
-  <link rel="stylesheet" href="css/services-page.css?v=5">
+  <link rel="stylesheet" href="css/services-page.css?v=6">
   <noscript><link rel="stylesheet" href="css/main.css?v=64"></noscript>
   <link rel="alternate" type="application/rss+xml" title="Keylink Transport Blog" href="rss.xml">
   <link rel="icon" type="image/png" href="assets/favicon.png">
@@ -172,36 +172,42 @@
         </div>
         <div class="sv-cards">
           <a class="sv-card" href="#ftl">
+            <img class="sv-card__img" src="assets/svc-icon-1-160.webp" srcset="assets/svc-icon-1-160.webp 160w, assets/svc-icon-1-320.webp 320w" sizes="(max-width: 640px) 80px, 112px" width="112" height="112" alt="" aria-hidden="true" loading="lazy">
 <h3>Dry Van FTL / LTL</h3>
             <p>53-foot dry vans for general cargo. Your freight only, dock to delivery.</p>
             <ul><li>20–26 pallets</li><li>No co-loading</li><li>Single or multiple drops</li></ul>
             <span class="sv-card__more">Details &rarr;</span>
           </a>
           <a class="sv-card" href="#reefer">
+            <img class="sv-card__img" src="assets/svc-icon-2-160.webp" srcset="assets/svc-icon-2-160.webp 160w, assets/svc-icon-2-320.webp 320w" sizes="(max-width: 640px) 80px, 112px" width="112" height="112" alt="" aria-hidden="true" loading="lazy">
 <h3>Reefer &amp; Temperature-Controlled</h3>
             <p>Produce, seafood, nursery stock and frozen goods at the right temperature.</p>
             <ul><li>−25°C to +15°C</li><li>Pre-cooled units</li><li>FSMA-trained drivers</li></ul>
             <span class="sv-card__more">Details &rarr;</span>
           </a>
           <a class="sv-card" href="#crossborder">
+            <img class="sv-card__img" src="assets/svc-icon-3-160.webp" srcset="assets/svc-icon-3-160.webp 160w, assets/svc-icon-3-320.webp 320w" sizes="(max-width: 640px) 80px, 112px" width="112" height="112" alt="" aria-hidden="true" loading="lazy">
 <h3>Cross-Border Canada–USA</h3>
             <p>Licensed and insured for the border, with the paperwork handled.</p>
             <ul><li>USDOT &amp; MC certified</li><li>Customs documents</li><li>FAST-ready drivers</li></ul>
             <span class="sv-card__more">Details &rarr;</span>
           </a>
           <a class="sv-card" href="#corridors">
+            <img class="sv-card__img" src="assets/svc-icon-4-160.webp" srcset="assets/svc-icon-4-160.webp 160w, assets/svc-icon-4-320.webp 320w" sizes="(max-width: 640px) 80px, 112px" width="112" height="112" alt="" aria-hidden="true" loading="lazy">
 <h3>Dedicated Freight Corridors</h3>
             <p>Scheduled lanes for predictable ETAs and repeat pricing.</p>
             <ul><li>BC · AB · ON · CA</li><li>Lane pricing</li><li>Custom routing</li></ul>
             <span class="sv-card__more">Details &rarr;</span>
           </a>
           <a class="sv-card" href="#partner">
+            <img class="sv-card__img" src="assets/svc-icon-5-160.webp" srcset="assets/svc-icon-5-160.webp 160w, assets/svc-icon-5-320.webp 320w" sizes="(max-width: 640px) 80px, 112px" width="112" height="112" alt="" aria-hidden="true" loading="lazy">
 <h3>Partner Straight Trucks</h3>
             <p>Cangaroo Cartage’s 5 and 10 ton trucks, billed and tracked by Keylink.</p>
             <ul><li>Railgates &amp; tailgates</li><li>Dry and reefer</li><li>Local and long haul</li></ul>
             <span class="sv-card__more">Details &rarr;</span>
           </a>
           <a class="sv-card" href="#erp">
+            <img class="sv-card__img" src="assets/svc-icon-6-160.webp" srcset="assets/svc-icon-6-160.webp 160w, assets/svc-icon-6-320.webp 320w" sizes="(max-width: 640px) 80px, 112px" width="112" height="112" alt="" aria-hidden="true" loading="lazy">
 <h3>Live ERP Tracking</h3>
             <p>A private link with live GPS, ETA and every document. No logins.</p>
             <ul><li>Live GPS &amp; ETA</li><li>BOL &amp; POD in one place</li><li>Built in-house</li></ul>
@@ -570,6 +576,12 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="js/main.js?v=17" defer></script>
 
+  <script>
+  (function(){var g=document.querySelector('.sv-cards');if(!g)return;
+  var on=function(){g.classList.add('is-in')};
+  if(!('IntersectionObserver' in window)){on();return}
+  var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){on();o.disconnect()}},{threshold:.15});o.observe(g)})();
+  </script>
   <script src="js/services-page.js?v=1" defer></script>
 
   <!-- Floating CTA -->

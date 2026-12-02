@@ -1001,15 +1001,19 @@ body.js-loading .svh__actions {
   .svh__spot { display: none; }
 }
 
-/* ---- Mobile: worker hero sandwich — phones only ---- */
+/* ---- Mobile: worker hero full-bleed background — phones only ---- */
 @media (max-width: 768px) {
   .svh {
-    display: grid;
-    grid-template-areas: "top" "stage" "bottom";
-    align-content: start;
+    --hero-vid-top: calc(env(safe-area-inset-top, 0px) + clamp(174px, 44.5vw, 182px));
+    --hero-vid-h: clamp(325px, 92vw, 400px);
+    --hero-vid-pos: 69% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     height: auto;
-    min-height: 100svh;
-    padding: calc(env(safe-area-inset-top, 0px) + 92px) 0 calc(env(safe-area-inset-bottom, 0px) + 24px);
+    min-height: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 92px) 0 calc(env(safe-area-inset-bottom, 0px) + 28px);
   }
 
   .svh__copy {
@@ -1017,35 +1021,103 @@ body.js-loading .svh__actions {
   }
 
   .svh__top {
-    grid-area: top;
     padding: 0 20px;
     position: relative;
     z-index: 2;
   }
 
   .svh__bottom {
-    grid-area: bottom;
     padding: 0 20px;
+    margin-top: clamp(164px, 46vw, 204px);
     position: relative;
     z-index: 2;
   }
 
   .svh__stage {
-    grid-area: stage;
-    position: relative;
-    top: auto;
+    position: absolute;
+    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     width: 100%;
-    height: clamp(240px, 36svh, 340px);
-    margin: -8px 0 4px;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 84%, transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 84%, transparent);
+    height: 100%;
+    margin: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask-image: none;
+            mask-image: none;
     -webkit-mask-composite: source-over;
             mask-composite: add;
+    background:
+      radial-gradient(
+        ellipse 64% 38% at 96% calc(var(--hero-vid-top) + 24px),
+        rgba(0, 44, 58, 0.5) 0%,
+        rgba(0, 26, 38, 0.24) 48%,
+        transparent 82%
+      ),
+      linear-gradient(
+        to bottom,
+        var(--hero-bg) 0%,
+        #05111e calc(var(--hero-vid-top) * 0.65),
+        #00111a var(--hero-vid-top),
+        #00111a calc(var(--hero-vid-top) + var(--hero-vid-h) * 0.72),
+        var(--hero-bg) calc(var(--hero-vid-top) + var(--hero-vid-h))
+      );
+  }
+
+  .svh__stage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        ellipse 66% 28% at 14% 20%,
+        rgba(10, 17, 32, 0.52) 0%,
+        rgba(10, 17, 32, 0) 100%
+      ),
+      linear-gradient(
+        to bottom,
+        rgba(10, 17, 32, 0.52) 0%,
+        rgba(10, 17, 32, 0.18) calc(var(--hero-vid-top) * 0.78),
+        rgba(10, 17, 32, 0) calc(var(--hero-vid-top) + 22px),
+        rgba(10, 17, 32, 0) calc(var(--hero-vid-top) + var(--hero-vid-h) * 0.66),
+        rgba(10, 17, 32, 0.8) calc(var(--hero-vid-top) + var(--hero-vid-h) * 0.8),
+        var(--hero-bg) calc(var(--hero-vid-top) + var(--hero-vid-h) * 0.91),
+        var(--hero-bg) 100%
+      );
   }
 
   .svh__stage video,
   .svh__stage img {
-    object-position: 80% 0;
+    position: absolute;
+    top: var(--hero-vid-top);
+    left: 0;
+    width: 100%;
+    height: var(--hero-vid-h);
+    object-fit: cover;
+    object-position: var(--hero-vid-pos);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.72) 2.5%,
+      #000 5%,
+      #000 68%,
+      rgba(0, 0, 0, 0.4) 82%,
+      transparent 96%
+    );
+            mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.72) 2.5%,
+      #000 5%,
+      #000 68%,
+      rgba(0, 0, 0, 0.4) 82%,
+      transparent 96%
+    );
   }
 
   .svh__status {
@@ -1066,7 +1138,7 @@ body.js-loading .svh__actions {
     line-height: 1.55;
     color: rgba(232,237,245,0.78);
     max-width: 32rem;
-    margin: 0 auto 18px;
+    margin: 0 0 18px;
   }
 
   .svh__actions {
@@ -1094,6 +1166,18 @@ body.js-loading .svh__actions {
   .svh__stat-num { font-size: 1.4rem; }
   .svh__stat-label { font-size: 0.65rem; }
   .svh__stat-divider { height: 28px; }
+}
+
+@media (min-width: 521px) and (max-width: 768px) {
+  .svh {
+    --hero-vid-top: calc(env(safe-area-inset-top, 0px) + 84px);
+    --hero-vid-h: clamp(440px, 72vw, 560px);
+    --hero-vid-pos: 88% 0;
+  }
+
+  .svh__bottom {
+    margin-top: clamp(235px, 36vw, 285px);
+  }
 }
 
 /* ---- Mobile scroll performance ----

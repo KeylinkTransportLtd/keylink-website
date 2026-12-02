@@ -35,7 +35,15 @@
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var touch = window.matchMedia('(hover: none)').matches;
+  // Touch: no cursor, so play the clip once and stop on the last frame (owner 2026-12-01).
+  // iPhone shows a blank box when an unplayed video is seeked every frame, so phones never scrub.
+  if (window.matchMedia('(hover: none)').matches) {
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {}); // autoplay blocked (Low Power Mode): poster stays
+    return;
+  }
+
+  var touch = false;
   var target = 0;
   var cur = 0;
   var sx = 0;

@@ -70,9 +70,9 @@
     .svh__video{display:block;width:100%;height:auto;max-height:80vh;object-fit:contain;padding:24px 48px 24px 16px}
     .svh__overlay{padding:0 32px 0 64px;z-index:3}
   </style>
-  <link rel="stylesheet" href="css/main.css?v=64">
-  <link rel="stylesheet" href="css/home-mobile.css?v=4">
-  <noscript><link rel="stylesheet" href="css/main.css?v=64"></noscript>
+  <link rel="stylesheet" href="css/main.css?v=65">
+  <link rel="stylesheet" href="css/home-mobile.css?v=5">
+  <noscript><link rel="stylesheet" href="css/main.css?v=65"></noscript>
   <style>
     /* ================================================================
        HOME PAGE PROGRESS RAIL
@@ -842,12 +842,8 @@
     </div>
   </div>
 
-  <!-- ======= SERVICES + SPECIALIZATIONS — shared parallax video ======= -->
+  <!-- ======= SERVICES + SPECIALIZATIONS ======= -->
   <div class="video-duo-wrapper">
-    <video class="video-duo-bg" poster="assets/services-bg-poster.jpg" autoplay muted loop playsinline preload="none" aria-hidden="true">
-      <source src="assets/services-bg.mp4" type="video/mp4">
-    </video>
-    <div class="video-duo-overlay" aria-hidden="true"></div>
     <!-- SERVICES -->
     <section class="section" id="home-services" aria-labelledby="services-heading" style="position:relative;z-index:2;">
     <div class="container" style="position:relative;z-index:2;">
@@ -974,41 +970,149 @@
   </section>
 
     <!-- SPECIALIZATIONS -->
-    <section class="spec-section" id="specializations" aria-labelledby="spec-heading" style="position:relative;z-index:2;">
-    <div class="container">
+    <section class="spec-section" id="specializations" aria-labelledby="spec-heading">
+      <div class="container">
+        <header class="spec-section__head">
+          <div>
+            <span class="tag">Specializations</span>
+            <h2 class="spec-section__title" id="spec-heading">15 Years <span>Moving</span></h2>
+          </div>
+          <p class="spec-section__lead">15 years of accumulated experience: we&rsquo;ve moved produce from BC to California &amp; Arizona, delivered fresh fish to downtown markets, and hauled nursery products to Home Depot, Walmart, and Costco across the USA and Canada. Whatever the load, we&rsquo;ve run the route.</p>
+        </header>
 
-      <!-- Header + Text Roll -->
-      <div class="spec-header gsap-reveal">
-<div class="spec-roll-label">15 Years Moving</div>
+        <ul class="spec-equipment" aria-label="Equipment">
+          <li><span class="spec-equipment__dot" aria-hidden="true"></span><b>53-ft reefer</b>&minus;25&deg;C to +15&deg;C &middot; pre-cooled &middot; FSMA-trained drivers</li>
+          <li><span class="spec-equipment__dot spec-equipment__dot--van" aria-hidden="true"></span><b>53-ft dry van</b>20&ndash;26 pallets &middot; no co-loading</li>
+          <li><span class="spec-equipment__dot spec-equipment__dot--truck" aria-hidden="true"></span><b>Partner straight trucks</b>5 &amp; 10 ton &middot; railgates &amp; tailgates</li>
+        </ul>
 
-        <div class="spec-roll-outer" aria-live="polite" aria-atomic="true" aria-label="Rotating specialization categories">
-          <div class="spec-roll-container" id="specTextRotate"></div>
+        <div class="spec-grid-wrap">
+          <div class="spec-grid">
+
+            <article class="spec-card spec-card--feature" tabindex="0" style="--i:0" data-video-slot data-poster="assets/spec-produce.webp">
+              <img src="assets/spec-produce.webp" srcset="assets/spec-produce.webp 1x, assets/spec-produce-1600.webp 2x" alt="Shrink-wrapped pallets of boxed fresh vegetables inside a reefer trailer" width="1200" height="800">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>&minus;25&deg;C to +15&deg;C</li>
+                <li>Pre-cooled</li>
+                <li>Cross-border</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Fresh Produce</h3>
+                <p class="spec-card__desc">BC to California &amp; Arizona, across the Canada&ndash;USA border with customs documents.</p>
+                <span class="spec-card__equipment">53-ft reefer</span>
+              </div>
+            </article>
+
+            <article class="spec-card" tabindex="0" style="--i:1" data-video-slot data-poster="assets/spec-nursery.webp">
+              <img src="assets/spec-nursery.webp" alt="Potted shrubs and young trees strapped on rolling carts inside a reefer" width="1200" height="800">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>Pre-cooled</li>
+                <li>Single or multiple drops</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Nursery Products</h3>
+                <span class="spec-card__equipment">53-ft reefer</span>
+              </div>
+            </article>
+
+            <article class="spec-card" tabindex="0" style="--i:2" data-video-slot data-poster="assets/spec-fish.webp">
+              <img src="assets/spec-fish.webp" alt="Insulated fish totes packed with ice on pallets at a cold dock" width="1200" height="800">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>&minus;25&deg;C to +15&deg;C</li>
+                <li>FSMA-trained drivers</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Fresh Fish</h3>
+                <span class="spec-card__equipment">53-ft reefer</span>
+              </div>
+            </article>
+
+            <article class="spec-card" tabindex="0" style="--i:3">
+              <img src="assets/spec-berries.webp" alt="Clamshell berry flats on pallets in a cool trailer interior" width="1200" height="800">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>Pre-cooled</li>
+                <li>FSMA-trained drivers</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Fresh Berries</h3>
+                <span class="spec-card__equipment">53-ft reefer</span>
+              </div>
+            </article>
+
+            <article class="spec-card" tabindex="0" style="--i:4">
+              <img src="assets/spec-frozen.webp" alt="Frosted cartons on pallets inside a reefer with cold vapour" width="1200" height="800" loading="lazy">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>&minus;25&deg;C to +15&deg;C</li>
+                <li>FSMA-trained drivers</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Fresh Frozen Food</h3>
+                <span class="spec-card__equipment">53-ft reefer</span>
+              </div>
+            </article>
+
+            <article class="spec-card" tabindex="0" style="--i:5">
+              <img src="assets/spec-bakery.webp" alt="Stacked bread trays on dollies being loaded into a trailer" width="1200" height="800" loading="lazy">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>Single or multiple drops</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Bakery Goods</h3>
+                <span class="spec-card__equipment">Reefer or dry van</span>
+              </div>
+            </article>
+
+            <article class="spec-card" tabindex="0" style="--i:6">
+              <img src="assets/spec-lumber.webp" alt="Strapped bundles of dimensional lumber loaded in a trailer" width="1200" height="800" loading="lazy">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>20&ndash;26 pallets</li>
+                <li>No co-loading</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Lumber</h3>
+                <span class="spec-card__equipment spec-card__equipment--van">53-ft dry van</span>
+              </div>
+            </article>
+
+            <article class="spec-card" tabindex="0" style="--i:7">
+              <img src="assets/spec-trees-cedar.webp" alt="Cedar and evergreen trees bundled and wrapped for transport on a dock" width="1200" height="800" loading="lazy">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>Pre-cooled</li>
+                <li>Single or multiple drops</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Trees &amp; Cedar</h3>
+                <span class="spec-card__equipment">53-ft reefer</span>
+              </div>
+            </article>
+
+            <article class="spec-card" tabindex="0" style="--i:8">
+              <img src="assets/spec-general-freight.webp" alt="Mixed palletised freight inside a dry van with a forklift nearby" width="1200" height="800" loading="lazy">
+              <span class="spec-card__spot" aria-hidden="true"></span>
+              <ul class="spec-card__chips" aria-label="Specs">
+                <li>20&ndash;26 pallets</li>
+                <li>No co-loading</li>
+                <li>Single or multiple drops</li>
+                <li>Straight trucks for local runs</li>
+              </ul>
+              <div class="spec-card__body">
+                <h3>Freight All Kind</h3>
+                <span class="spec-card__equipment spec-card__equipment--van">53-ft dry van</span>
+              </div>
+            </article>
+
+          </div>
         </div>
-
-        <p class="spec-context">
-          15 years of accumulated experience: we've moved produce from BC to California &amp; Arizona,
-          delivered fresh fish to downtown markets, and hauled nursery products to Home Depot, Walmart, and Costco
-          across the USA and Canada. Whatever the load, we've run the route.
-        </p>
-
-        <div class="spec-divider" aria-hidden="true"></div>
       </div>
-
-      <!-- Specialization List -->
-      <ul class="spec-list" aria-label="Specialization categories">
-        <li class="spec-list__item">Nursery Products</li>
-        <li class="spec-list__item">Fresh Fish</li>
-        <li class="spec-list__item">Bakery</li>
-        <li class="spec-list__item">Bakery Goods</li>
-        <li class="spec-list__item">Fresh Produce</li>
-        <li class="spec-list__item">Lumber</li>
-        <li class="spec-list__item">Fresh Frozen Food</li>
-        <li class="spec-list__item">Fresh Berries</li>
-        <li class="spec-list__item">Trees &amp; Cedar</li>
-        <li class="spec-list__item">Freight All Kind</li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
   </div><!-- /.video-duo-wrapper -->
 
@@ -2471,5 +2575,6 @@
 
   <script src="js/home-mobile.js?v=3" defer></script>
   <script src="js/svc-selector.js" defer></script>
+  <script src="js/specializations.js" defer></script>
 </body>
 </html>

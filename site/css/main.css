@@ -9984,3 +9984,221 @@ body .cv-section__dots { display: none !important; }
   /* Hide the floating section rail where .container touches viewport edges so it never covers content or arrows */
   body:has(#svh) .hp-rail { display: none; }
 }
+
+/* ---- 21st.dev CTA effects (Metallic Button and Motion Button) ---- */
+:is(.btn--metallic, .nav__actions .btn--gold, .svh__actions .btn--gold,
+    .btn--services-cta, .floating-book, .btn--teal, .nav__mobile-book) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The drawer buttons retain their intrinsic height inside the scrolling menu. */
+.nav__mobile .nav__mobile-book {
+  overflow: clip;
+}
+
+:is(.btn--metallic, .nav__actions .btn--gold, .svh__actions .btn--gold,
+    .btn--services-cta, .floating-book, .btn--teal, .nav__mobile-book):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+  --cta-engaged: 1;
+  --cta-sweep: cta-metallic-sweep 1s ease-in-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.btn--metallic, .nav__actions .btn--gold, .svh__actions .btn--gold,
+      .btn--services-cta, .floating-book, .btn--teal, .nav__mobile-book):hover {
+    --cta-engaged: 1;
+    --cta-sweep: cta-metallic-sweep 1s ease-in-out;
+  }
+}
+
+/* Keep the existing faces and shadows when the new effects take over hover. */
+:where(.btn--metallic, .nav__actions .btn--gold, .svh__actions .btn--gold, .floating-book).btn--gold:hover {
+  background: var(--cta-rest-face, linear-gradient(135deg, rgba(255,185,40,0.72), rgba(240,148,10,0.65)));
+  box-shadow: var(--cta-rest-shadow, 0 1px 0 rgba(255,255,255,0.32) inset,
+                             0 -1px 0 rgba(200,120,0,0.2) inset, 0 8px 32px rgba(240,158,20,0.3));
+  transform: none;
+}
+
+.btn--teal:hover {
+  background: var(--cta-rest-face, linear-gradient(135deg, rgba(34,160,146,0.88), rgba(26,123,110,0.82)));
+  box-shadow: var(--cta-rest-shadow, 0 2px 0 rgba(255,255,255,0.18) inset, 0 6px 28px rgba(26,123,110,0.3));
+  transform: none;
+}
+
+.nav__mobile .nav__mobile-book:hover {
+  background: var(--cta-rest-face, linear-gradient(135deg, rgba(255,185,40,0.72), rgba(240,148,10,0.65)));
+  color: var(--cta-rest-ink, #fff);
+}
+
+.nav__mobile .nav__mobile-book--alt:hover {
+  background: var(--cta-rest-face, linear-gradient(135deg, rgba(34,160,146,0.88), rgba(26,123,110,0.82)));
+}
+
+@media (max-width: 1259px) {
+  .nav__mobile .nav__mobile-book {
+    --cta-rest-face: linear-gradient(135deg, #ffb928, #f0940a);
+    --cta-rest-ink: #14181f;
+  }
+  .nav__mobile .nav__mobile-book--alt {
+    --cta-rest-face: transparent;
+    --cta-rest-ink: #fff;
+  }
+}
+
+@media (max-width: 768px) {
+  .svh__actions .btn--gold {
+    --cta-rest-face: linear-gradient(135deg, #ffb928, #f0940a);
+    --cta-rest-shadow: 0 8px 24px rgba(240,148,10,0.25);
+  }
+  .svh__actions .btn--teal {
+    --cta-rest-face: transparent;
+    --cta-rest-shadow: none;
+  }
+}
+
+:is(.btn--metallic, .nav__actions .btn--gold, .svh__actions .btn--gold,
+    .floating-book, .btn--teal, .nav__mobile-book, .btn--services-cta):active {
+  transform: none;
+  scale: 0.97;
+}
+
+/* Keep the Services heading CTA's existing scroll reveal and press independently. */
+#home-services .btn--services-cta {
+  position: relative;
+}
+
+#home-services .btn--services-cta:hover {
+  box-shadow: var(--cta-rest-shadow, 0 1px 0 rgba(255,255,255,0.32) inset,
+                             0 -1px 0 rgba(200,120,0,0.2) inset, 0 8px 32px rgba(240,158,20,0.3));
+}
+
+#home-services .btn-services-cta__shine {
+  display: none;
+}
+
+@media (min-width: 769px) {
+  #home-services .btn--services-cta.svc-rv {
+    transition: opacity 520ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 70ms),
+                transform 520ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 70ms),
+                scale 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  #home-services.is-in .btn--services-cta:hover,
+  #home-services .btn--services-cta:active {
+    transform: none;
+  }
+}
+
+/* A mask cuts the 2px rim out of the silver layer so the gold face shows through. */
+:is(.btn--metallic, .nav__actions .btn--gold, .svh__actions .btn--gold,
+    .btn--services-cta, .floating-book, .nav__mobile-book:not(.nav__mobile-book--alt)) {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 48%;
+    height: auto;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+    transform: translateX(-135%) skewX(-18deg);
+    opacity: 0;
+    pointer-events: none;
+    transition: none;
+    animation: var(--cta-sweep, none);
+  }
+
+  @supports (mask-composite: exclude) {
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      padding: 2px;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(105deg, #363940, #858b94, #f7f8fa, #686e78, #e5e8ec, #444952);
+      background-size: 200% 100%;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+      animation: cta-metallic-drift 8s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes cta-metallic-drift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes cta-metallic-sweep {
+  0% { transform: translateX(-135%) skewX(-18deg); opacity: 0; }
+  20%, 65% { opacity: 1; }
+  100% { transform: translateX(255%) skewX(-18deg); opacity: 0; }
+}
+
+/* Grow a circular teal layer from the icon, under the existing button contents. */
+:is(.btn--teal, .nav__mobile-book--alt) {
+  --cta-circle-x: calc(100% - 2rem);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: var(--cta-circle-x);
+    width: 225%;
+    height: auto;
+    aspect-ratio: 1;
+    z-index: -1;
+    border-radius: 50%;
+    background: var(--cta-circle-color, #12665c);
+    opacity: var(--cta-engaged, 0);
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(var(--cta-engaged, 0));
+    transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1),
+                opacity 450ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  & > svg, & .cta-arrow {
+    transform: translateX(calc(4px * var(--cta-engaged, 0)));
+    transition: transform 450ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+}
+
+/* The legacy glass effect also targets ::before on hover. */
+.btn--teal:hover::before {
+  transform: translate(-50%, -50%) scale(var(--cta-engaged, 0));
+}
+
+.btn--teal.nav__cta-appointment {
+  --cta-circle-x: 1.4rem;
+}
+
+.nav__mobile-book--alt {
+  --cta-circle-x: calc(50% + 5.5rem);
+}
+
+.cta-arrow {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn--metallic, .nav__actions .btn--gold, .svh__actions .btn--gold, .btn--services-cta,
+      .floating-book, .btn--teal, .nav__mobile .nav__mobile-book) {
+    --cta-sweep: none;
+    /* Override the site's global reduced-motion duration. */
+    transition: none !important;
+
+    &::before, &::after {
+      animation: none;
+      transition: none !important;
+    }
+  }
+
+  :is(.btn--teal, .nav__mobile-book--alt) > svg,
+  :is(.btn--teal, .nav__mobile-book--alt) .cta-arrow {
+    transition: none !important;
+  }
+}

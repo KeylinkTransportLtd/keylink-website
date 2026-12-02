@@ -87,7 +87,14 @@
     box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 18px rgba(240,148,10,0.25);
     transition: transform 160ms var(--kla-ease), box-shadow 160ms var(--kla-ease);
   }
-  #home-services .svc-header__cta .btn-services-cta__shine { display: none; }
+  #home-services .svc-header__cta, #how-it-works .btn--teal, .savings-callout .btn--teal,
+  #home-partners .btn--teal, #routes .routes-cta {
+    --cta-rest-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 6px 18px rgba(240,148,10,0.25);
+  }
+  #how-it-works .btn--teal, .savings-callout .btn--teal,
+  #home-partners .btn--teal, #routes .routes-cta {
+    --cta-circle-color: rgba(200,120,0,0.22);
+  }
 
   /* press feedback, one language */
   .kla-press, #home-services .svc-header__cta, #how-it-works .btn--teal,
@@ -97,13 +104,16 @@
   .kla-more {
     transition: transform 160ms var(--kla-ease), box-shadow 160ms var(--kla-ease), background-color 160ms var(--kla-ease);
   }
-  .kla-press:active, #home-services .svc-header__cta:active, #how-it-works .btn--teal:active,
-  .savings-callout .btn--teal:active, #home-partners .btn--teal:active, #routes .routes-cta:active,
-  .faq-strip__cta:active, body .careers-strip:not(.pn-home) .careers-strip__cta .btn:active,
+  .kla-press:active, .faq-strip__cta:active, body .careers-strip:not(.pn-home) .careers-strip__cta .btn:active,
   .coverage-m__cta:active, .svc-card__cta:active, .faq-strip__pill:active, .blog-tab:active,
-  .btn--blog-all:active, .erp-cta-row .btn:active, .bal-form__submit:active, .kla-more:active,
+  .btn--blog-all:active, .erp-cta-row .btn:not(.btn--teal):active, .bal-form__submit:active, .kla-more:active,
   .route-card:active, .blog-slide-card:active, .erp-feature:active, .faq-strip__inner:active {
     transform: scale(0.97) !important;
+  }
+
+  #home-services .svc-header__cta, #how-it-works .btn--teal, .savings-callout .btn--teal,
+  #home-partners .btn--teal, #routes .routes-cta, #live-visibility .erp-cta-row .btn--teal {
+    transition: scale 160ms var(--kla-ease);
   }
 
   /* ---------- one card system ---------- */

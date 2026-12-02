@@ -881,15 +881,15 @@
 
       <div class="svc-header">
         <div class="svc-header__text">
-<h2 class="section-title" id="services-heading" style="color:var(--white);margin:0;">
+<h2 class="section-title svc-rv" id="services-heading" style="color:var(--white);margin:0;--i:0">
             Freight solutions built around reliability<span style="color:var(--teal);">.</span>
           </h2>
-          <p class="section-sub">
+          <p class="section-sub svc-rv" style="--i:1">
             Full truckload, cross-border Canada–USA, and dedicated lanes. 53-foot dry or reefer trailers, one carrier from pickup to delivery.
           </p>
         </div>
         <div class="svc-header__media">
-          <a href="contact.html" class="btn btn--services-cta svc-header__cta">
+          <a href="contact.html" class="btn btn--services-cta svc-header__cta svc-rv" style="--i:2">
             <span class="btn-services-cta__shine"></span>
             Get a Free Quote
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="width:16px;height:16px;margin-left:8px;">
@@ -899,10 +899,66 @@
         </div>
       </div>
 
+      <div class="svc-sel">
+
+        <div class="svc-sel__tabs svc-rv" role="tablist" aria-label="Services" aria-orientation="vertical" style="--i:3">
+          <button class="svc-sel__tab" role="tab" id="tab-cb" aria-controls="panel-cb" aria-selected="true" type="button">
+            <span class="svc-sel__label svc-sel__title" data-text="Cross-Border Canada-USA"><span>Cross-Border <span class="t-accent">Canada-USA</span></span></span>
+            <span class="svc-sel__more"><span>USDOT 2832041, MC 946449, $750K ICBC insured. We handle the border paperwork.</span></span>
+          </button>
+          <button class="svc-sel__tab" role="tab" id="tab-ftl" aria-controls="panel-ftl" aria-selected="false" tabindex="-1" type="button">
+            <span class="svc-sel__badge">Most Requested</span>
+            <span class="svc-sel__label svc-sel__title" data-text="Full Truckload or LTL"><span>Full Truckload or LTL</span></span>
+            <span class="svc-sel__more"><span aria-hidden="true">53-foot dry or reefer trailers. Your freight rides alone: no co-loading, no hand-offs.</span></span>
+          </button>
+          <button class="svc-sel__tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1" type="button">
+            <span class="svc-sel__label svc-sel__title" data-text="Dedicated Freight Corridors"><span>Dedicated Freight Corridors</span></span>
+            <span class="svc-sel__more"><span aria-hidden="true">BC to California. Alberta to Ontario. Regular lanes on a set schedule.</span></span>
+          </button>
+        </div>
+
+        <div class="svc-sel__panels svc-rv" style="--i:4">
+
+          <div class="svc-sel__panel is-active" role="tabpanel" id="panel-cb" aria-labelledby="tab-cb" tabindex="0">
+            <div class="svc-sel__media" data-slot="cb"><video src="assets/svc-crossborder.mp4" poster="assets/svc-crossborder.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" width="1280" height="720"></video></div>
+            <div class="svc-sel__body">
+              <a href="services.html#crossborder" class="svc-sel__link" aria-label="Learn more about cross-border freight service"><span>Cross-border details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+
+          <div class="svc-sel__panel" role="tabpanel" id="panel-ftl" aria-labelledby="tab-ftl" tabindex="0" inert>
+            <div class="svc-sel__media" data-slot="ftl"><video src="assets/svc-ftl.mp4" poster="assets/svc-ftl.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" width="1280" height="720"></video></div>
+            <div class="svc-sel__body">
+              <a href="services.html#ftl" class="svc-sel__link" aria-label="Learn more about Dry Van FTL service"><span>Dry van FTL details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+
+          <div class="svc-sel__panel" role="tabpanel" id="panel-map" aria-labelledby="tab-map" tabindex="0" inert>
+            <div class="svc-sel__media" data-slot="map">
+              <video src="assets/svc-corridors.mp4" poster="assets/svc-corridors.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true" width="1280" height="720"></video>
+              <svg class="svc-sel__map-ov" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs><filter id="svc-map-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+                <!-- shortcut: covers the legend baked into svc-corridors.mp4 with the ocean colour; re-export the clip without the legend when the art is redone -->
+                <rect x="37" y="616" width="223" height="67" rx="9" fill="#060c1f" filter="url(#svc-map-soft)"/>
+                <circle class="ring" cx="467" cy="215" r="12" style="--k:0"/><circle class="hub" cx="467" cy="215" r="7" style="--k:0"/>
+                <circle class="ring" cx="626" cy="238" r="12" style="--k:1"/><circle class="hub" cx="626" cy="238" r="7" style="--k:1"/>
+                <circle class="ring" cx="981" cy="318" r="12" style="--k:2"/><circle class="hub" cx="981" cy="318" r="7" style="--k:2"/>
+                <circle class="ring" cx="551" cy="628" r="12" style="--k:3"/><circle class="hub" cx="551" cy="628" r="7" style="--k:3"/>
+              </svg>
+            </div>
+            <div class="svc-sel__body">
+              <a href="services.html#corridors" class="svc-sel__link" aria-label="Learn more about freight corridors"><span>Freight corridor details</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       <div class="svc-grid">
 
-        <!-- FTL -->
-        <article class="svc-card svc-card--ftl">
+        <!-- FTL (most requested) -->
+        <article class="svc-card svc-card--ftl is-featured">
+          <span class="svc-card__badge">Most Requested</span>
           <div class="svc-card__head">
 <h3 class="svc-card__title">Full Truckload or LTL</h3>
             <p class="svc-card__desc">53-foot dry or reefer trailers. Your freight rides alone: no co-loading, no hand-offs.</p>
@@ -914,9 +970,8 @@
           </a>
         </article>
 
-        <!-- Cross-Border (featured) -->
-        <article class="svc-card svc-card--cb is-featured">
-          <span class="svc-card__badge">Most Requested</span>
+        <!-- Cross-Border -->
+        <article class="svc-card svc-card--cb">
           <div class="svc-card__head">
 <h3 class="svc-card__title">Cross-Border <span class="t-accent">Canada-USA</span></h3>
             <p class="svc-card__desc">USDOT 2832041, MC 946449, $750K ICBC insured. We handle the border paperwork.</p>
@@ -2367,5 +2422,6 @@
   </script>
 
   <script src="js/home-mobile.js?v=3" defer></script>
+  <script src="js/svc-selector.js" defer></script>
 </body>
 </html>

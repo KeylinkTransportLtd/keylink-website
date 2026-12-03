@@ -1,26 +1,5 @@
----
-created: "2026-04-08"
-updated: "2026-04-08"
-record_type: "Era index"
-period: "2025-07-21 to 2026-03-24"
-domain: "keylinktransport.ca"
-platform: "Squarespace"
----
+# The .ca domain transition
 
-# Squarespace era
+The registry records registration of `keylinktransport.ca` on July 21, 2025. The preserved certificate became valid that evening in Vancouver. Neither record supplies the time the first page was served. [Registry record](https://rdap.ca.fury.ca/rdap/domain/keylinktransport.ca) · [Public certificate](domain/2025-07-keylinktransport-ca.pem)
 
-The .ca site, built on Squarespace after the move off .com.
-
-Filed on 8 April 2026. Commit dates are filing dates; documents keep their own.
-
-## What survives
-
-| Item | What it shows |
-| --- | --- |
-| [Site map](site-map.md) | The six addresses, including /contact-6 as careers and /appointments as booking. |
-
-The site pages themselves and the full marketing record are in KeylinkTransportLtd/keylinktransport.ca.
-
-## What the era did
-
-First real site: a quote form, coverage, a careers page. The form converted at 6 per cent of the people who reached it. The limit was page weight and a careers address nobody could find, and both are why it ended.
+The asset inventory identifies a header wordmark, two container illustrations and three shared template portraits. The quote form used `/contact`, while the job application used `/contact-6`. Those destinations distinguish freight enquiries from recruiting during the domain migration. [Archived images](assets/) · [Period article records](blogs/) · [Migration catalogue](../migration-map.md#from-the-com-site-to-the-ca-site)

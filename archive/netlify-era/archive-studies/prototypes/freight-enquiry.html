@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="An offline design study for preparing a fictional freight quote enquiry.">
+  <meta name="created" content="2026-12-02">
+  <meta name="updated" content="2026-12-02">
+  <meta name="coverage-start" content="2026-01-01">
+  <meta name="coverage-end" content="2026-03-31">
+  <title>Freight quote enquiry | Keylink Transport design study</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #192d38;
+      background: #f5f5f0;
+      line-height: 1.5;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .mast { background: #192d38; color: #fff; }
+    .bar, main { width: min(100% - 2.5rem, 60rem); margin-inline: auto; }
+    .bar { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+    .bar strong { font-size: 1.06rem; }
+    .bar span { font-size: .88rem; color: #d2dfdd; }
+    main { padding-block: clamp(1.7rem, 5vw, 3.5rem); }
+    h1 { font-size: clamp(2.3rem, 6.5vw, 4rem); line-height: 1.04; letter-spacing: -.055em; margin: 0; }
+    .intro { max-width: 35rem; margin: 1rem 0 1.8rem; color: #425660; }
+    form, .review { background: #fff; border: 1px solid #bac9c8; padding: clamp(1rem, 3.5vw, 2rem); }
+    fieldset { border: 0; min-width: 0; margin: 0; padding: 0; }
+    fieldset + fieldset { margin-top: 1.6rem; border-top: 1px solid #d3dddb; padding-top: 1rem; }
+    legend, h2 { font-weight: 700; font-size: 1.25rem; padding: 0; margin: 0 0 .75rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.4rem; }
+    .field label { display: block; font-size: .95rem; font-weight: 650; margin-bottom: .35rem; }
+    input, select, button { font: inherit; }
+    input, select { min-width: 0; width: 100%; min-height: 2.85rem; border: 1px solid #71878a; border-radius: .25rem; padding: .45rem .65rem; background: #fff; color: #192d38; }
+    button { cursor: pointer; border: 1px solid #71878a; border-radius: .3rem; padding: .65rem 1rem; background: #fff; color: #162f37; font-weight: 650; }
+    .primary { background: #126755; border-color: #126755; color: #fff; }
+    button:hover { filter: brightness(.94); }
+    :focus-visible { outline: 3px solid #9c4b0b; outline-offset: 3px; }
+    .hint, .error { display: block; font-size: .87rem; margin: .3rem 0 0; }
+    .hint { color: #425660; }
+    .error { color: #97311c; font-weight: 600; }
+    [aria-invalid="true"] { border: 2px solid #97311c; }
+    [hidden], .error:empty { display: none; }
+    .actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
+    #notice { color: #354e54; margin: .8rem 0 0; }
+    #notice:empty { margin: 0; }
+    .review { margin-top: 1rem; border-top: .3rem solid #126755; }
+    .review dl { margin: 0; }
+    .review dl div { display: grid; grid-template-columns: minmax(7rem, .42fr) 1fr; gap: 1rem; border-bottom: 1px solid #d3dddb; padding: .55rem 0; }
+    .review dt { font-weight: 650; }
+    .review dd { margin: 0; }
+    .review p { color: #425660; }
+    @media (max-width: 36rem) {
+      .grid { grid-template-columns: 1fr; }
+      .bar, main { width: calc(100% - 1.5rem); }
+      .review dl div { grid-template-columns: 1fr; gap: .1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast"><div class="bar"><strong>Keylink Transport</strong><span>Offline design study</span></div></header>
+  <main>
+    <h1>Freight quote enquiry</h1>
+    <p class="intro">Choose fictional terminals and load details to prepare a dispatch review copy on this device.</p>
+    <noscript><p>Enable JavaScript to prepare the review copy.</p></noscript>
+    <form id="enquiry" novalidate>
+      <fieldset>
+        <legend>Pickup and delivery</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="origin">Pickup terminal</label>
+            <select id="origin" required aria-describedby="origin-error"><option value="">Select a terminal</option></select>
+            <span class="error" id="origin-error"></span>
+          </div>
+          <div class="field">
+            <label for="destination">Delivery terminal</label>
+            <select id="destination" required aria-describedby="destination-error"><option value="">Select a terminal</option></select>
+            <span class="error" id="destination-error"></span>
+          </div>
+          <div class="field">
+            <label for="pickup">Requested pickup date</label>
+            <input id="pickup" type="date" min="2026-01-01" max="2026-03-31" required aria-describedby="pickup-hint pickup-error">
+            <span class="hint" id="pickup-hint">Choose a date from January 1 to March 31, 2026.</span>
+            <span class="error" id="pickup-error"></span>
+          </div>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Load details</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="cargo">Freight type</label>
+            <select id="cargo" required aria-describedby="cargo-error">
+              <option value="">Select a freight type</option>
+              <option>Boxed supplies</option><option>Crated equipment</option><option>Bagged materials</option>
+            </select>
+            <span class="error" id="cargo-error"></span>
+          </div>
+          <div class="field">
+            <label for="pallets">Number of pallets</label>
+            <input id="pallets" type="number" inputmode="numeric" min="1" max="40" step="1" required aria-describedby="pallets-hint pallets-error">
+            <span class="hint" id="pallets-hint">Use 1 to 40 pallets for this sample.</span>
+            <span class="error" id="pallets-error"></span>
+          </div>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" class="primary" disabled>Prepare review copy</button>
+        <button type="button" id="example" disabled>Load sample request</button>
+      </div>
+      <p id="notice" role="status"></p>
+    </form>
+    <section class="review" id="review" aria-labelledby="review-title" hidden>
+      <h2 id="review-title" tabindex="-1">Dispatch review copy</h2>
+      <dl>
+        <div><dt>Pickup</dt><dd id="review-origin"></dd></div>
+        <div><dt>Delivery</dt><dd id="review-destination"></dd></div>
+        <div><dt>Requested date</dt><dd id="review-pickup"></dd></div>
+        <div><dt>Freight</dt><dd id="review-cargo"></dd></div>
+      </dl>
+      <p id="next-step"></p>
+      <button type="button" id="edit">Edit request</button>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const byId = id => document.getElementById(id);
+    const terminals = {
+      fraser: { name: "Fraser Sample Yard, BC", country: "CA" },
+      prairie: { name: "Prairie Sample Yard, AB", country: "CA" },
+      cascade: { name: "Cascade Sample Yard, WA", country: "US" }
+    };
+    const fields = ["origin", "destination", "pickup", "cargo", "pallets"];
+    const form = byId("enquiry");
+    const review = byId("review");
+    const notice = byId("notice");
+    for (const id of ["origin", "destination"]) {
+      for (const [key, terminal] of Object.entries(terminals)) {
+        byId(id).add(new Option(terminal.name, key));
+      }
+    }
+
+    function showError(id, message) {
+      byId(id).setAttribute("aria-invalid", message ? "true" : "false");
+      byId(id + "-error").textContent = message;
+    }
+
+    function hideReview() {
+      if (!review.hidden) {
+        review.hidden = true;
+        notice.textContent = "Details changed. Prepare a new copy to review them.";
+      }
+    }
+
+    form.addEventListener("input", event => {
+      if (!fields.includes(event.target.id)) return;
+      hideReview();
+      showError(event.target.id, "");
+      if (event.target.id === "origin") showError("destination", "");
+    });
+
+    byId("example").addEventListener("click", () => {
+      const sample = { origin: "fraser", destination: "cascade", pickup: "2026-02-17", cargo: "Crated equipment", pallets: "6" };
+      for (const id of fields) {
+        byId(id).value = sample[id];
+        showError(id, "");
+      }
+      review.hidden = true;
+      notice.textContent = "Sample loaded. You can change the details or prepare the review copy.";
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const values = Object.fromEntries(fields.map(id => [id, byId(id).value]));
+      const errors = {};
+      if (!values.origin) errors.origin = "Choose a pickup terminal.";
+      if (!values.destination) errors.destination = "Choose a delivery terminal.";
+      else if (values.origin === values.destination) errors.destination = "Choose a delivery terminal different from pickup.";
+      if (!byId("pickup").validity.valid) errors.pickup = "Choose a date from January 1 through March 31, 2026.";
+      if (!values.cargo) errors.cargo = "Choose a freight type.";
+      if (!byId("pallets").validity.valid) errors.pallets = "Enter a whole number from 1 to 40.";
+      for (const id of fields) showError(id, errors[id] || "");
+      const invalid = Object.keys(errors);
+      if (invalid.length) {
+        review.hidden = true;
+        notice.textContent = invalid.length === 1 ? "Review the highlighted field." : "Review the highlighted fields.";
+        byId(invalid[0]).focus();
+        return;
+      }
+      const origin = terminals[values.origin];
+      const destination = terminals[values.destination];
+      byId("review-origin").textContent = origin.name;
+      byId("review-destination").textContent = destination.name;
+      byId("review-pickup").textContent = new Intl.DateTimeFormat("en-CA", {
+        dateStyle: "long", timeZone: "UTC"
+      }).format(new Date(values.pickup + "T12:00:00Z"));
+      const count = Number(values.pallets);
+      byId("review-cargo").textContent = count + (count === 1 ? " pallet, " : " pallets, ") + values.cargo;
+      byId("next-step").textContent = origin.country === destination.country
+        ? "Domestic sample route. Dispatch would confirm the pickup and delivery windows before quoting."
+        : "Cross-border sample route. Dispatch would confirm the crossing and shipment paperwork before quoting.";
+      notice.textContent = "";
+      review.hidden = false;
+      byId("review-title").focus();
+    });
+
+    byId("edit").addEventListener("click", () => {
+      review.hidden = true;
+      notice.textContent = "Edit the details, then prepare a new copy.";
+      byId("origin").focus();
+    });
+    for (const button of form.querySelectorAll("button")) button.disabled = false;
+  </script>
+</body>
+</html>

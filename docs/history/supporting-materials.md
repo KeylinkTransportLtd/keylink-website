@@ -12,10 +12,12 @@ Each design study has a historical brief and its own creation date. The artwork,
 
 | Brief | Editable design draft | Web banner | Printable pamphlet |
 | --- | --- | --- | --- |
-| July 2024 GoDaddy freight enquiry | [Waybill layout](../../marketing/godaddy-era/design-draft.svg) | [1500 × 500 PNG](../../marketing/godaddy-era/banner.png) | [Freight enquiry worksheet](../../marketing/godaddy-era/pamphlet.pdf) |
-| July to September 2025 Squarespace quote request | [Container layout](../../marketing/squarespace-era/design-draft.svg) | [1500 × 500 PNG](../../marketing/squarespace-era/banner.png) | [Freight quote guide](../../marketing/squarespace-era/pamphlet.pdf) |
+| July 2024 GoDaddy freight enquiry | [Waybill layout](../../marketing/godaddy-era/design-draft.svg) | [1500 × 500 PNG](../../marketing/godaddy-era/banner.png) | [From pallet to pickup](../../marketing/godaddy-era/pamphlet.pdf) |
+| July to September 2025 Squarespace quote request | [Container layout](../../marketing/squarespace-era/design-draft.svg) | [1500 × 500 PNG](../../marketing/squarespace-era/banner.png) | [The northbound truckload](../../marketing/squarespace-era/pamphlet.pdf) |
 
-The GoDaddy design uses a newly drawn paper shipping label. The Squarespace design uses the recovered container illustration and points shippers to the documented `/contact` path. The two pamphlets print on US Letter landscape. Print at actual size, double-sided, with a short-edge flip. With the outer cover facing down, fold the narrow right panel inward first, then fold the left panel over it. [Squarespace image and page inventory](../../legacy/squarespace/content-map.md)
+Print both PDFs on US Letter landscape at actual size, double-sided, with a short-edge flip. For the July roll-fold, place the open inside spread face up, fold the narrow right panel inward, then fold the left panel over it. For September, place the inside spread face up and fold the left half over the right. The navy container cover should face up.
+
+The four cover previews identify the earlier layouts and the two review proofs. The notes document the editorial choices, print checks, period sources and status of the requested client review. [Compare covers](../../marketing/pamphlet-review-board.png) · [Pamphlet design and decision notes](../../marketing/pamphlet-design-review.md)
 
 - **Search.** The keyword study maps five search intents to the original Squarespace routes. The migration log records domain registration, certificate validity, subsequent evidence gaps and the proof needed to verify an individual redirect. [Keyword research](../../seo/keyword-research-2025.md) · [Migration log](../../seo/domain-migration-log.md)
 - **Prototype.** Open the HTML file in a browser and choose **Load sample request**, then **Prepare review copy**. The fictional quote workflow runs locally. The architecture notes explain validation, data flow and how the domestic and cross-border paths differ. [Offline HTML](../../prototypes/freight-enquiry.html) · [Architecture notes](../../prototypes/freight-enquiry-architecture.md)

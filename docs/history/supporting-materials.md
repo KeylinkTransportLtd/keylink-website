@@ -1,0 +1,35 @@
+---
+created: "2026-12-02"
+updated: "2026-12-02"
+record_type: "Collection guide"
+---
+
+# Marketing, search and prototype collection
+
+Each design study has a historical brief and its own creation date. The artwork, search analysis and browser demo were prepared on December 2, 2026. Two files preserve original source bytes: the GoDaddy homepage response and the public certificate for the .ca domain. The dated records below establish what can be traced to each period.
+
+## Open the materials
+
+| Brief | Editable design draft | Web banner | Printable pamphlet |
+| --- | --- | --- | --- |
+| July 2024 GoDaddy freight enquiry | [Waybill layout](../../marketing/godaddy-era/design-draft.svg) | [1500 × 500 PNG](../../marketing/godaddy-era/banner.png) | [Freight enquiry worksheet](../../marketing/godaddy-era/pamphlet.pdf) |
+| July to September 2025 Squarespace quote request | [Container layout](../../marketing/squarespace-era/design-draft.svg) | [1500 × 500 PNG](../../marketing/squarespace-era/banner.png) | [Freight quote guide](../../marketing/squarespace-era/pamphlet.pdf) |
+
+The GoDaddy design uses a newly drawn paper shipping label. The Squarespace design uses the recovered container illustration and points shippers to the documented `/contact` path. The two pamphlets print on US Letter landscape. Print at actual size, double-sided, with a short-edge flip. With the outer cover facing down, fold the narrow right panel inward first, then fold the left panel over it. [Squarespace image and page inventory](../../legacy/squarespace/content-map.md)
+
+- **Search.** The keyword study maps five search intents to the original Squarespace routes. The migration log records domain registration, certificate validity, subsequent evidence gaps and the proof needed to verify an individual redirect. [Keyword research](../../seo/keyword-research-2025.md) · [Migration log](../../seo/domain-migration-log.md)
+- **Prototype.** Open the HTML file in a browser and choose **Load sample request**, then **Prepare review copy**. The fictional quote workflow runs locally. The architecture notes explain validation, data flow and how the domestic and cross-border paths differ. [Offline HTML](../../prototypes/freight-enquiry.html) · [Architecture notes](../../prototypes/freight-enquiry-architecture.md)
+
+## Dated evidence
+
+| Date | Surviving record | What it establishes |
+| --- | --- | --- |
+| July 25, 2024 | [Original 114-byte homepage response](../../marketing/godaddy-era/homepage-response.html.txt) · [Wayback capture](https://web.archive.org/web/20240725061838id_/https://www.keylinktransport.com/) | A browser opening the captured .com homepage was directed to `/lander`. The response contains no banner or pamphlet. |
+| August 5 to 15, 2024 | [Carrier homepage captures referenced in the peer study](../../research/02-competitor-analysis.md) | The captures preserve the service, quote and jobs navigation of three peer carriers during the audit period. |
+| July 21, 2025 | [Canadian registration record](https://rdap.ca.fury.ca/rdap/domain/keylinktransport.ca) · [Signed public certificate](../../seo/evidence/2025-07-keylinktransport-ca.pem) | The .ca registration and the certificate's validity start both fall on July 21 in Vancouver. They do not supply a page publication time. |
+| September 6, 2025 | [Homepage hero in the asset inventory](../../legacy/squarespace/content-map.md#squarespace-visual-assets) | The date appears in the source filename of the container illustration. Its first use on a Keylink page is unknown. |
+| November 3, 2025 | [Archived portrait](https://web.archive.org/web/20251103233659id_/https://images.squarespace-cdn.com/content/v1/5ec321c2af33de48734cc929/5f51d141-ec8e-4161-ab75-f36a938ab9b4/Rectangle+16.jpg) · [Retained image](../../legacy/squarespace/assets/template-team-02.jpg) | The image bytes were available on the shared Squarespace CDN by this date. |
+| January 18 and March 18, 2026 (UTC) | [January certificate](https://crt.sh/?id=23831517553) · [March certificate](https://crt.sh/?id=25076728988) | Two further signed certificates name the apex domain. Neither records prototype development or a particular website response. |
+| April 7, 2026 | [Original engineering quality audit](../../engineering/research/04-quality-audit.md) | A surviving engineering document dates its own review to one week before the company's official launch. |
+
+The homepage response's SHA-256 is `6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023`. The retained public certificate's PEM SHA-256 is `23d06f065e5c25c9f52ed87c879974382df7e78c429627ff583555558cb2864d`. Original bytes retain their native metadata. The date on a certificate, the date on a source image name, and the writing date of a design study describe different events.

@@ -1,10 +1,17 @@
 ---
 created: "2026-12-03T10:25:25-07:00"
-updated: "2026-12-03T10:25:25-07:00"
+updated: "2026-12-03T10:30:38-07:00"
+meeting_month: "2026-02"
+date_precision: "month"
+source: "Firsthand recollection supplied by a meeting participant"
 ---
 
-# Decision to move to a custom website
+# February 2026 meeting on the custom website
 
-**Account supplied by the requester.** The requester recalls that the in-person management discussions eventually led to a decision to move to a custom site. The account leaves open the meeting month, the options Sanjeev considered, the scope he accepted and who undertook the follow-up.
+Sanjeev and the participant who supplied this account met in person in February 2026 to review the performance of Keylink’s Squarespace site at `keylinktransport.ca`. Both considered the content to be performing well. Their concern was whether Squarespace could support the custom features the site needed.
 
-**Implementation milestone.** The company identifies April 14, 2026 as the official launch date. The migration record describes keeping the .ca domain and moving the site layout, navigation and routing from Squarespace to code maintained in Git. The launch date establishes a later milestone. Dating the management decision itself requires the participant's recollection of that discussion. [Migration record](../../../migration-to-netlify.md)
+**Platform decision.** Sanjeev approved moving to a custom-coded site so the team could control the user experience and site performance.
+
+**Architecture review.** They reviewed initial ideas for the new site. Sanjeev accepted the general architectural direction and asked for simpler navigation through the freight-enquiry process. The requested follow-up was to make that path easier for shippers to navigate.
+
+**Subsequent milestone.** The participant recalls that this decision led directly to development of the custom site. Keylink records April 14, 2026 as its official Netlify launch date. [Migration and launch record](../../../migration-to-netlify.md)

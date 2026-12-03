@@ -1,6 +1,6 @@
 ---
 created: "2026-12-02"
-updated: "2026-12-02"
+updated: "2026-12-03T11:16:30-07:00"
 record_type: "Repository verification report"
 ---
 
@@ -38,7 +38,7 @@ Each timestamp in the second column is the ISO 8601 author **and** committer tim
 
 ## April 14 launch boundary
 
-On the ancestry of the audited `main`, `7db653bd11ac5fbb9240d8ccfb56a5d9625bfef9` first introduces `site/` and the root `netlify.toml` at `2026-04-14T12:00:00-07:00`. Its parent `7a288b9748cda0b53132c76839b62bd0e1e3197e` contains neither path. The archive uses noon as its checkpoint. The 37 files under `site/` match the recovered manual Netlify submission. The one-setting root TOML documents the publish directory used by the reconstruction. [Launch commit](https://github.com/KeylinkTransportLtd/keylink-website/commit/7db653bd11ac5fbb9240d8ccfb56a5d9625bfef9) · [File manifest](launch-manifest.tsv)
+On the ancestry of the audited `main`, `7db653bd11ac5fbb9240d8ccfb56a5d9625bfef9` first introduces `site/` and the root `netlify.toml` at `2026-04-14T12:00:00-07:00`. Its parent `7a288b9748cda0b53132c76839b62bd0e1e3197e` contains neither path. The archive uses noon as its checkpoint. The 37 files under `site/` match the recovered manual Netlify submission. The one-setting root TOML documents the publish directory used by the reconstruction. [Launch commit](https://github.com/KeylinkTransportLtd/keylink-website/commit/7db653bd11ac5fbb9240d8ccfb56a5d9625bfef9) · [File manifest](../../archive/netlify-era/deployment/launch-manifest.tsv)
 
 April 14 is the company's official go-live date. The matched Netlify submission records `published_at` as `2026-04-14T08:49:05.038Z` and its state as canceled. The exact first successful public cutover remains unverified. The original engineering repository records work on April 13 in Vancouver and first records the source-controlled TOML on April 15. This ancestry finding applies to the reconstructed `main`. [Netlify record](https://app.netlify.com/projects/keylinktransport/deploys/69ddff7f8c5dca0c881bfd3f) · [Original engineering history](reconstruction.md#launch-evidence)
 
@@ -65,10 +65,10 @@ Commit `630b21e` records both author and committer times as **2026-12-02 23:48:2
 ## Period content and print checks
 
 - **July proof A2.** The text uses the .com address and a Canadian domestic example. Both industry sources date to 2023, and the carrier tariff is available from a June 2024 capture. The artwork and text agree on 24 cartons per skid. The signed bill of lading, counts and dock windows are part of the worked example. PDF SHA-256 is `1597564eda715c58de916a9f6072ed1a201fc636f76d61790fd0ee1e5c6702be`.
-- **September proof B2.** The text uses the .ca quote path and four then-available CBSA references. The newest dated guidance cited is the May 14, 2025 RPP notice. All 1024 × 1024 decoded RGB pixels in the cover image match the retained Squarespace hero. The source filename dates the artwork, while its first use on the homepage remains unverified. PDF SHA-256 is `d2ad28f3e0d73b9f7ccf0389156b80d98b4cbaa79770785b79e3f234e07a0021`. [Legacy image inventory](../../legacy/squarespace/content-map.md#squarespace-visual-assets)
+- **September proof B2.** The text uses the .ca quote path and four then-available CBSA references. The newest dated guidance cited is the May 14, 2025 RPP notice. All 1024 × 1024 decoded RGB pixels in the cover image match the retained Squarespace hero. The source filename dates the artwork, while its first use on the homepage remains unverified. PDF SHA-256 is `d2ad28f3e0d73b9f7ccf0389156b80d98b4cbaa79770785b79e3f234e07a0021`. [Legacy image inventory](../../archive/netlify-era/archive-studies/legacy/squarespace/content-map.md#squarespace-visual-assets)
 - **Print inspection.** All four PDF sides were rendered and visually reviewed. The files are US Letter landscape. Extracted word boxes clear the digital page edges by at least 10 points and the intended folds by at least 5 points. All font faces are embedded. The July and September PDFs contain two and five unique link destinations respectively. Physical printer registration was outside this inspection.
 - **Sequence and existence.** Across all 172 commits reachable from the proof commit, all 174 parent edges had nondecreasing author times and nondecreasing committer times. The proof revision contains only marketing material and the collection guide. The earliest reachable change to either `site/` or the root Netlify configuration remains the April 14 checkpoint described above.
-- **Reviewer attribution.** The requester recalled a declined version and asked to compare covers before identifying it. The earlier and revised covers carry comparison IDs A1, A2, B1 and B2. Historical approvals and the identity of the declined version remain open. [Proofs and design decision notes](../../marketing/pamphlet-design-review.md)
+- **Reviewer attribution.** The requester recalled a declined version and asked to compare covers before identifying it. The earlier and revised covers carry comparison IDs A1, A2, B1 and B2. Historical approvals and the identity of the declined version remain open. [Proofs and design decision notes](../../archive/netlify-era/archive-studies/marketing/pamphlet-design-review.md)
 
 ## Reproduce the checks
 

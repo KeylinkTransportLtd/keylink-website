@@ -1,6 +1,6 @@
 ---
 created: "2026-12-03T10:25:25-07:00"
-updated: "2026-12-03T10:30:38-07:00"
+updated: "2026-12-03T11:16:30-07:00"
 meeting_month: "2026-02"
 date_precision: "month"
 source: "Firsthand recollection supplied by a meeting participant"
@@ -14,4 +14,4 @@ Sanjeev and the participant who supplied this account met in person in February 
 
 **Architecture review.** They reviewed initial ideas for the new site. Sanjeev accepted the general architectural direction and asked for simpler navigation through the freight-enquiry process. The requested follow-up was to make that path easier for shippers to navigate.
 
-**Subsequent milestone.** The participant recalls that this decision led directly to development of the custom site. Keylink records April 14, 2026 as its official Netlify launch date. [Migration and launch record](../../../migration-to-netlify.md)
+**Subsequent milestone.** The participant recalls that this decision led directly to development of the custom site. Keylink records April 14, 2026 as its official Netlify launch date. [Migration and launch record](../../../archive/netlify-era/deployment/migration-to-netlify.md)

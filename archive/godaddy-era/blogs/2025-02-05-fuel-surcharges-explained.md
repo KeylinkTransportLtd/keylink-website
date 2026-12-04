@@ -6,4 +6,4 @@
 
 Fuel surcharges are on every freight invoice, but most shippers do not understand how they are calculated. Here is the full breakdown: DOE index, NRCan benchmarks, carbon tax, and why the surcharge lags behind pump prices.
 
-[Article catalogue](../../../blogs/README.md#post-2025-02-05)
+[Article catalogue](../../README.md#post-2025-02-05)

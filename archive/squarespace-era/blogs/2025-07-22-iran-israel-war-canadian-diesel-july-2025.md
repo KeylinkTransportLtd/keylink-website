@@ -6,4 +6,4 @@
 
 Israel struck Iran on June 13. The US joined on June 22. A ceasefire held by June 24. Behind the headlines, Canadian carriers absorbed a 20%+ diesel spike. Here is the freight market reckoning.
 
-[Article catalogue](../../../blogs/README.md#post-2025-07-22)
+[Article catalogue](../../README.md#post-2025-07-22)

@@ -6,4 +6,4 @@
 
 4 AM wake-up, pre-trip inspection, border crossing, delivery. Follow a Keylink driver through a real cross-border run from Abbotsford to the US and back.
 
-[Article catalogue](../../../blogs/README.md#post-2024-12-11)
+[Article catalogue](../../README.md#post-2024-12-11)

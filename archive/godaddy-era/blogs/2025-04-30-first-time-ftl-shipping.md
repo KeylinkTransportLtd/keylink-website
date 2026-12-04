@@ -6,4 +6,4 @@
 
 Your first full truckload shipment doesn't have to be stressful. This plain-language guide covers booking, timing, documentation, and what to watch for on delivery day.
 
-[Article catalogue](../../../blogs/README.md#post-2025-04-30)
+[Article catalogue](../../README.md#post-2025-04-30)

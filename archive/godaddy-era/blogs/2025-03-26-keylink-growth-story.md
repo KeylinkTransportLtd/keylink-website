@@ -6,4 +6,4 @@
 
 Keylink started with a single truck on the BC corridor. This is the story of how focused service, driver trust, and relentless reliability built a full-corridor carrier.
 
-[Article catalogue](../../../blogs/README.md#post-2025-03-26)
+[Article catalogue](../../README.md#post-2025-03-26)

@@ -6,4 +6,4 @@
 
 NOAA forecasts an extraordinary hurricane season in 2024. Beryl, Debby and Ernesto have already disrupted US Gulf and Atlantic operations. Here is what Canadian cross-border carriers should know for the peak weeks.
 
-[Article catalogue](../../../blogs/README.md#post-2024-09-04)
+[Article catalogue](../../README.md#post-2024-09-04)

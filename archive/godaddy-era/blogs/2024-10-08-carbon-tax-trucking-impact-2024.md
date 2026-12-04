@@ -4,4 +4,4 @@
 
 **Category:** Industry
 
-[Article catalogue](../../../blogs/README.md#post-2024-10-08)
+[Article catalogue](../../README.md#post-2024-10-08)

@@ -20,7 +20,7 @@
   if (!card || !v || !spot) return;
 
   var isPhone = window.matchMedia('(max-width: 768px)').matches;
-  v.poster = isPhone ? 'assets/worker-phone-poster.jpg' : 'assets/worker-turn-v2-poster.jpg';
+  v.poster = isPhone ? 'assets/worker-phone-poster.jpg' : 'assets/worker-turn-v3-poster.jpg';
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

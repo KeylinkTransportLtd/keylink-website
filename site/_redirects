@@ -10,6 +10,10 @@
 /privacy.html        /privacy        301
 /terms.html          /terms          301
 
+# Legacy careers address and booking page
+/contact-6          /careers        301
+/contact-6/         /careers        301
+
 # Redirect /appointments to contact page
 /appointments        /contact        301
 /appointments/       /contact        301

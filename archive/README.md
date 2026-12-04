@@ -12,7 +12,9 @@ Every article, newest first, in the era it was published in. Publication date is
 
 | Date | Article | Category |
 | --- | --- | --- |
-
+| 2026-03-18 | [The Canada-US tariff war and what it costs](squarespace-era/blogs/2026-03-18-canada-us-tariff-impact.md) | Industry |
+| 2026-02-11 | [The driver shortage and freight rates](squarespace-era/blogs/2026-02-11.md) | Industry |
+| 2026-01-07 | [Supply chain disruptions](squarespace-era/blogs/2026-01-07-supply-chain-disruptions.md) | Industry |
 
 ## 2025
 

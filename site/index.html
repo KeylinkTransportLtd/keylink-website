@@ -718,10 +718,10 @@
     <div class="svh__stage">
       <video id="heroWorker" muted playsinline preload="auto" aria-hidden="true"></video>
       <!-- Safari ignores <source media> on video, so pick one clip here: 9:16 on phones, wide on desktop -->
-      <script>(function (v) { var f = matchMedia('(max-width: 768px)').matches ? 'worker-phone' : 'worker-turn-v2'; v.poster = 'assets/' + f + '-poster.jpg'; v.src = 'assets/' + f + '.mp4'; })(document.getElementById('heroWorker'));</script>
+      <script>(function (v) { var f = matchMedia('(max-width: 768px)').matches ? 'worker-phone' : 'worker-turn-v3'; v.poster = 'assets/' + f + '-poster.jpg'; v.src = 'assets/' + f + '.mp4'; })(document.getElementById('heroWorker'));</script>
       <picture style="display:contents">
         <source media="(max-width: 768px)" srcset="assets/worker-phone-poster.jpg">
-        <img src="assets/worker-turn-v2-poster.jpg" alt="Keylink worker holding a Keylink box" fetchpriority="high">
+        <img src="assets/worker-turn-v3-poster.jpg" alt="Keylink worker holding a Keylink box" fetchpriority="high">
       </picture>
     </div>
   </section>
@@ -2763,7 +2763,7 @@
   <script src="js/svc-selector.js" defer></script>
   <script src="js/svc-deck.js?v=1" defer></script>
   <script src="js/specializations.js" defer></script>
-  <script src="js/worker-hero.js?v=4" defer></script>
+  <script src="js/worker-hero.js?v=5" defer></script>
   <script src="js/quote-desk.js" defer></script>
 </body>
 </html>

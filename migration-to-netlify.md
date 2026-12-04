@@ -9,7 +9,7 @@ domain: "keylinktransport.ca"
 
 # From Squarespace to Netlify
 
-April 14, 2026 is Keylink's official go-live date for the custom website. Customers kept the same .ca domain. Page layout, navigation and routing moved from Squarespace into HTML, CSS and JavaScript maintained in Git. The former booking, quote and careers addresses are recorded in the [Squarespace content map](legacy/squarespace/content-map.md).
+April 14, 2026 is Keylink's official go-live date for the custom website. Customers kept the same .ca domain. Page layout, navigation and routing moved from Squarespace into HTML, CSS and JavaScript maintained in Git. The former booking, quote and careers addresses are recorded in the [Squarespace content map](archive/squarespace-era/site-map.md).
 
 ## Where the custom site lives
 

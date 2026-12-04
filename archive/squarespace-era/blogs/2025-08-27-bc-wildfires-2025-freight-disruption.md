@@ -6,4 +6,4 @@
 
 BC's 2025 wildfire season has scorched over 700,000 hectares, closed Highway 97, and strained BC-Alberta freight corridors. Here is how carriers and shippers are adjusting.
 
-[Article catalogue](../../../blogs/README.md#post-2025-08-27)
+[Article catalogue](../../README.md#post-2025-08-27)

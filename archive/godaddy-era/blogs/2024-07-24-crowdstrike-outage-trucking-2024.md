@@ -6,4 +6,4 @@
 
 On July 19, 2024, a faulty CrowdStrike update crashed 8.5 million Windows machines worldwide. Trucking companies lost TMS access, dispatch systems, and border clearance tools. Here is what happened and the lessons that stick.
 
-[Article catalogue](../../../blogs/README.md#post-2024-07-24)
+[Article catalogue](../../README.md#post-2024-07-24)

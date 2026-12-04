@@ -6,4 +6,4 @@
 
 The March 26 collapse of the Francis Scott Key Bridge has rerouted 30,000+ vehicles a day, closed the Port of Baltimore, and is already rippling into Canadian cross-border supply chains.
 
-[Article catalogue](../../../blogs/README.md#post-2024-07-16)
+[Article catalogue](../../README.md#post-2024-07-16)

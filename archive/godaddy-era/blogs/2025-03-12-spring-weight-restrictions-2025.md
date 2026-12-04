@@ -6,4 +6,4 @@
 
 Every spring, provincial governments impose load limits on highways during thaw season. Reduced payloads mean more trucks, longer transit times, and higher per-unit costs. Here is how to plan ahead.
 
-[Article catalogue](../../../blogs/README.md#post-2025-03-12)
+[Article catalogue](../../README.md#post-2025-03-12)

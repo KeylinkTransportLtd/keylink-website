@@ -996,6 +996,9 @@ body.js-loading .svh__actions {
   .svh__sub,
   .svh__actions,
   .svh__stats { animation: none; }
+}
+/* Phones and touch screens keep the still photo; desktop follows the mouse even with Reduce motion on (owner 2026-12-04). */
+@media (prefers-reduced-motion: reduce) and ((max-width: 768px) or (hover: none)) {
   .svh__stage video { display: none; }
   .svh__stage img { display: block; }
   .svh__spot { display: none; }

@@ -29,3 +29,7 @@ The case, the redirect map and the decision log are under docs/.
 | Vice President, Marketing | Shahazeen Shaheer |
 | Managing Director | Sanjeev Sharma |
 | Intern | Marketing intern |
+
+## Where this came from
+
+The build was made in Shahazeen Shaheer's personal repository, ShazzLazz/keylink-website, opened on the evening of 13 April 2026, the night before cutover. Company ownership moved here on 12 October 2026 and this repository has carried the site since, together with the archive and the platform records. The personal repository is kept as the origin copy; its history runs 25 March to 11 October 2026.

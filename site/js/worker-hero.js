@@ -22,16 +22,16 @@
   var isPhone = window.matchMedia('(max-width: 768px)').matches;
   v.poster = isPhone ? 'assets/worker-phone-poster.jpg' : 'assets/worker-turn-v3-poster.jpg';
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
   // Phones (<=768px, even with a mouse) and touch devices: play once and stop on the last frame (owner 2026-12-01).
   // iPhone shows a blank box when an unplayed video is seeked every frame, so phones never scrub.
   if (isPhone || window.matchMedia('(hover: none)').matches) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // reduced motion: poster only
     var p = v.play();
     if (p && p.catch) p.catch(function () {}); // autoplay blocked (Low Power Mode): poster stays
     return;
   }
 
+  // Desktop follows the mouse even with Reduce motion on: the motion only happens when the visitor moves the mouse (owner 2026-12-04).
   function measure() {
     var s = v.parentNode.getBoundingClientRect();
     var c = card.getBoundingClientRect();

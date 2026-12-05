@@ -28,8 +28,20 @@ Do not edit a date written inside a file unless the owner supplies the new date.
 
 ## Signing
 
-Sign every commit with the SSH key used in this repository. allowed_signers sits in the root and is what the signatures are checked against.
+Signing is automatic. user.signingkey and commit.gpgsign are set in this clone, so a plain git commit is signed with the studio key, which is listed in allowed_signers. Do not pass -S and do not turn signing off.
+
+## Pushing
+
+Push main directly. A pre-push hook blocks an unsigned commit, a commit outside site/ with no [skip netlify] tag, and a changed css or js file with no ?v= bump. If it blocks, fix the commit rather than using --no-verify.
+
+## Files to leave alone
+
+allowed_signers and netlify.toml are the trust root and the deploy rule. Do not edit either without being asked.
+
+## Stale files
+
+Read a file from origin before editing it, git show origin/main:path, in case the working copy is older than the branch.
 
 ## Before you push
 
-Run git diff --stat against the previous commit. If site/ is not in it, confirm [skip netlify] is in the subject.
+Run git diff --stat against the previous commit and say which files are in it. If site/ is not in it, confirm [skip netlify] is in the subject.

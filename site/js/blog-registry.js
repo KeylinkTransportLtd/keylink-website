@@ -20,7 +20,7 @@ window.KEYLINK_POSTS = [
   {
     slug: 'blog/canada-budget-2026-trucking-diesel-tax-dates.html',
     title: "Three Dates on the Diesel Bill: What Budget 2026 Changes for Canadian Trucking, and How Keylink Is Planning Around It",
-    summary: "Budget 2026 confirmed a permanent 100 percent write-off for new equipment, Canada's diesel excise holiday to January 31, new border technology money and a harder line on Driver Inc. Washington's diesel tax deferral ends December 31. What it does to Canadian trucking in 2027, and what shippers should do before January.",
+    summary: "Budget 2026 confirmed a permanent 100 percent write-off for new equipment, Canada's diesel excise holiday to January 31, new border technology money and a harder line on Driver Inc. Washington's diesel tax relief ends December 31. What it does to Canadian trucking in 2027, and what shippers should do before January.",
     category: 'Industry',
     date: '2026-11-19',
     dateLabel: 'November 19, 2026',

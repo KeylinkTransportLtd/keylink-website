@@ -7,6 +7,17 @@
 
 window.KEYLINK_POSTS = [
   {
+    slug: 'blog/canadian-trucking-december-2026-costs.html',
+    title: "What It Costs to Move a Load This Winter: Canadian Trucking, December 2026",
+    summary: "Diesel is down about a fifth since mid-October and still far above last year. Insurance, compliance, tax dates and rates are all moving. What happened in Canadian trucking in November and December 2026, and why a load costs more.",
+    category: 'Industry',
+    date: '2026-12-10',
+    dateLabel: 'December 10, 2026',
+    image: '/assets/canadian-trucking-december-2026-costs-banner.png',
+    imageAlt: 'Keylink Transport banner: What It Costs to Move a Load This Winter, Canadian trucking, December 2026, with a white tractor-trailer on a wet mountain highway at dusk under snow-capped peaks',
+    featured: true,
+  },
+  {
     slug: 'blog/canada-budget-2026-trucking-diesel-tax-dates.html',
     title: "Three Dates on the Diesel Bill: What Budget 2026 Changes for Canadian Trucking, and How Keylink Is Planning Around It",
     summary: "Budget 2026 confirmed a permanent 100 percent write-off for new equipment, Canada's diesel excise holiday to January 31, new border technology money and a harder line on Driver Inc. Washington's diesel tax deferral ends December 31. What it does to Canadian trucking in 2027, and what shippers should do before January.",

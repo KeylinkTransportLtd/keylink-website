@@ -1,6 +1,6 @@
 ---
 period: "2024-08"
-record_type: "Retrospective website planning brief"
+record_type: "website planning brief"
 domain: "keylinktransport.com"
 ---
 

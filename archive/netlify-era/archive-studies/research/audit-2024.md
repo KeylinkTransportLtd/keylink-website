@@ -1,6 +1,6 @@
 ---
 period: "2024-08"
-record_type: "Retrospective asset audit"
+record_type: "asset audit"
 domain: "keylinktransport.com"
 ---
 

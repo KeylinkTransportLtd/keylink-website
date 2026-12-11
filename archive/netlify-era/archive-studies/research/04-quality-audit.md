@@ -1,6 +1,6 @@
 ---
 period: "2024-08"
-record_type: "Retrospective quality audit and test plan"
+record_type: "quality audit and test plan"
 domain: "keylinktransport.com"
 ---
 

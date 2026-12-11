@@ -3,7 +3,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 coverage_start: "2025-07-21"
 coverage_end: "2025-12-31"
-record_type: "Retrospective keyword research"
+record_type: "keyword research"
 domain: "keylinktransport.ca"
 ---
 

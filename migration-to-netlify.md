@@ -3,7 +3,7 @@ period_start: "2026-04-14"
 official_go_live: "2026-04-14"
 archive_commit_at: "2026-04-14T12:00:00-07:00"
 date_source: "Keylink company timeline"
-record_type: "Retrospective launch record"
+record_type: "Launch record"
 domain: "keylinktransport.ca"
 ---
 

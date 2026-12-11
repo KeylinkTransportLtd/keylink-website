@@ -1,6 +1,6 @@
 ---
 created: "2026-04-10"
-updated: "2026-04-10"
+updated: "2026-04-11"
 record_type: "Handover record"
 approved_by: "Sanjeev Sharma"
 ---
@@ -26,3 +26,5 @@ The archive tree is filed now, before launch, one folder per platform. Filing da
 74 article addresses earn nearly all the organic traffic. Each keeps its slug. The two page addresses that move (/contact-6, /appointments) get explicit 301s. Nothing else is allowed to slip.
 
 Signed by Sanjeev Sharma. Executed by Shahazeen Shaheer.
+
+**11 April.** Added the archive tree after Sanjeev asked where the platform record would live once the old site came down.

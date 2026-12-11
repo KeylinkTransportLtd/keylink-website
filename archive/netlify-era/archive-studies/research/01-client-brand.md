@@ -1,6 +1,6 @@
 ---
 period: "2024-08"
-record_type: "Retrospective brand and content inventory"
+record_type: "brand and content inventory"
 domain: "keylinktransport.com"
 ---
 

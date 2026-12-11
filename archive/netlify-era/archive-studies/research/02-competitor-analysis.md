@@ -1,6 +1,6 @@
 ---
 period: "2024-08"
-record_type: "Retrospective peer website comparison"
+record_type: "peer website comparison"
 ---
 
 # How freight carriers direct enquiries

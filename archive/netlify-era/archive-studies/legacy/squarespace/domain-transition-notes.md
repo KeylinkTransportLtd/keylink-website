@@ -1,7 +1,7 @@
 ---
 period_start: "2025-07-21"
 period_end: "2026-03-31"
-record_type: "Retrospective domain transition notes"
+record_type: "domain transition notes"
 ---
 
 # Moving the public website from .com to .ca

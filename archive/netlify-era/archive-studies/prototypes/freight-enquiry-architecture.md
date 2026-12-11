@@ -3,7 +3,7 @@ created: "2026-12-02"
 updated: "2026-12-02"
 coverage_start: "2026-01-01"
 coverage_end: "2026-03-31"
-record_type: "Retrospective design study"
+record_type: "design study"
 ---
 
 # Freight enquiry design study

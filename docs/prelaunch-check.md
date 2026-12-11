@@ -24,3 +24,5 @@ One open item: the search engines need the change of address submitting after la
 Launch approved for 14 April. If anything breaks at 09:30, the template stays up and we go the day after.
 
 Signed S.S.
+
+**13 April, evening.** Reran the phone taps after the button fix and flipped the two that were open.

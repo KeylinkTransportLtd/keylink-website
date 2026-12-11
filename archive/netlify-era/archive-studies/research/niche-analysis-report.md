@@ -1,6 +1,6 @@
 ---
 period: "2024-08"
-record_type: "Retrospective freight website research report"
+record_type: "freight website research report"
 ---
 
 # What a shipper needs from a freight website

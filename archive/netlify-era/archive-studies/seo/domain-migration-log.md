@@ -3,7 +3,7 @@ created: "2026-12-02"
 updated: "2026-12-03T11:16:30-07:00"
 coverage_start: "2025-07-21"
 coverage_end: "2025-12-31"
-record_type: "Retrospective domain migration log"
+record_type: "domain migration log"
 source_domain: "keylinktransport.com"
 destination_domain: "keylinktransport.ca"
 ---

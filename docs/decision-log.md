@@ -1,6 +1,6 @@
 ---
 created: "2026-04-10"
-updated: "2026-04-10"
+updated: "2026-04-12"
 record_type: "Decision log"
 approver: "Sanjeev Sharma"
 ---
@@ -16,3 +16,5 @@ D-6 Careers moves to /careers, 301 from /contact-6.
 D-7 Launch 14 April, before the spring pick-up.
 
 All signed S.S. at the March review and carried here so the reasoning sits with the code.
+
+**12 April.** Filled in the two entries that were still open, the careers page and the quote fields.

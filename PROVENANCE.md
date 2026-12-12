@@ -6,7 +6,7 @@ record_type: "Repository provenance"
 
 # Repository provenance
 
-Personal repository of Shahazeen Shaheer, Vice President, Marketing. It holds the rebuild of keylinktransport.ca from the first line of code through to the transfer of the site to the company organisation.
+Company repository. It carries the rebuild of keylinktransport.ca from the first line of code. The work ran in Shahazeen Shaheer's personal repository until 12 October 2026 and moved here that day, so the history before then is his and the record after it is this one.
 
 ## Why the earliest commits sit ahead of the opening date
 
@@ -22,11 +22,11 @@ The build started on 25 March 2026 in a working folder, on the strength of the M
 | 13 April 2026, evening | Repository opened, folder pushed, first two revisions |
 | 14 April 2026 | Public cutover through Netlify |
 | 15 April 2026, 11:39 | Deploy configuration enters source control |
-| 12 October 2026 | Handed to KeylinkTransportLtd/keylink-website, which carries the production record from then on |
+| 12 October 2026 | Moved from the personal repository to this one, history and all |
 
 ## Where the rest of the record lives
 
-- KeylinkTransportLtd/keylink-website, successor and production record from 12 October 2026
+- ShazzLazz/keylink-website, the personal repository where the build ran
 - KeylinkTransportLtd/keylinktransport.ca, the Squarespace record
 - KeylinkTransportLtd/keylinktransport.com, the GoDaddy record and the marketing file
 

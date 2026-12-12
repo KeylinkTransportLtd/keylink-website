@@ -7,6 +7,17 @@
 
 window.KEYLINK_POSTS = [
   {
+    slug: 'blog/how-freight-fraud-works-canada-2026.html',
+    title: "Anatomy of a Freight Scam: Four Stages of Freight Fraud in Canada, and the Check That Stops Each One",
+    summary: "Freight fraud in Canada runs in four stages: a stolen carrier identity, a booked load, a fictitious pickup and a redirected payment. What the shipper sees at each stage, and the check that stops it.",
+    category: 'Industry',
+    date: '2026-12-12',
+    dateLabel: 'December 12, 2026',
+    image: '/assets/how-freight-fraud-works-canada-2026-banner.png',
+    imageAlt: 'Keylink Transport banner: Anatomy of a Freight Scam, Four stages and the check that stops each one, with a clipboard and pen on a dock office desk under a lamp and a trailer at a loading door through the window at night',
+    featured: true,
+  },
+  {
     slug: 'blog/canadian-trucking-december-2026-costs.html',
     title: "What It Costs to Move a Load This Winter: Canadian Trucking, December 2026",
     summary: "Diesel is down about a fifth since mid-October and still far above last year. Insurance, compliance, tax dates and rates are all moving. What happened in Canadian trucking in November and December 2026, and why a load costs more.",

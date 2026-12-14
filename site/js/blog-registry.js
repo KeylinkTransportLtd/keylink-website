@@ -7,6 +7,17 @@
 
 window.KEYLINK_POSTS = [
   {
+    slug: 'blog/ai-cryptography-threats-freight-2026.html',
+    title: "The Voice on the Phone Is Not Your Dispatcher: AI Fraud, Encryption and the Post-Quantum Timeline for Canadian Freight",
+    summary: "How AI voice clones, forged paperwork and phishing reach freight, what encryption and digital signatures actually protect, and what Canada's post-quantum timeline means for a shipper or small carrier today. Losses come from impersonation, not broken encryption.",
+    category: 'Industry',
+    date: '2026-12-14',
+    dateLabel: 'December 14, 2026',
+    image: '/assets/ai-cryptography-threats-freight-2026-banner.png',
+    imageAlt: 'Keylink Transport banner: The Voice on the Phone Is Not Your Dispatcher, AI, encryption and the future of freight trust, with a desk phone and stacked paperwork in a dim dispatch office',
+    featured: true,
+  },
+  {
     slug: 'blog/how-freight-fraud-works-canada-2026.html',
     title: "Anatomy of a Freight Scam: Four Stages of Freight Fraud in Canada, and the Check That Stops Each One",
     summary: "Freight fraud in Canada runs in four stages: a stolen carrier identity, a booked load, a fictitious pickup and a redirected payment. What the shipper sees at each stage, and the check that stops it.",
